@@ -17,28 +17,28 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 .bar{background:var(--red);color:#fff;padding:12px max(3vw,14px);border-bottom:5px solid var(--gold);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.bar h1{margin:0;font-size:24px;font-stretch:118%;font-weight:800;line-height:1.1}
+.bar h1{margin:0;font-size:24px;font-stretch:118%;font-weight:600;line-height:1.1}
 .bar span{opacity:.88;font-size:14px}
 .wrap{flex:1;display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0}
 aside{border-right:1px solid var(--line);overflow-y:auto;padding:12px 12px 70px}
 aside input{width:100%;min-height:42px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
 aside input:focus{outline:none;border-color:var(--red)}
-aside h2{font-size:13px;font-weight:700;color:var(--mute);margin:16px 4px 6px}
+aside h2{font-size:13px;font-weight:600;color:var(--mute);margin:16px 4px 6px}
 .mol{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
 .mol:hover{background:var(--card)}
-.mol[aria-current=true]{background:var(--red);color:#fff;font-weight:700}
+.mol[aria-current=true]{background:var(--red);color:#fff;font-weight:600}
 .mol:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 main{display:flex;flex-direction:column;min-height:0;padding-bottom:70px}
 .head{padding:14px 18px 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
-.head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-stretch:112%;font-weight:800}
+.head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-stretch:112%;font-weight:600}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--gold);color:#111}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--gold);color:#111}
 .tag.mute{background:var(--line);color:var(--ink)}
 .note{margin:0 18px 10px;color:var(--mute);font-size:15px;max-width:75ch}
 .stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 18px;min-height:360px}
 .stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .view{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);min-height:340px;overflow:hidden}
-.view .cap{position:absolute;left:10px;top:8px;z-index:2;font-size:13px;font-weight:700;background:var(--bg);padding:2px 8px;border-radius:6px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view .cap{position:absolute;left:10px;top:8px;z-index:2;font-size:13px;font-weight:600;background:var(--bg);padding:2px 8px;border-radius:6px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .view .busy{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;z-index:1;pointer-events:none;text-align:center;padding:20px}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 12px;align-items:center}
 .step{margin:0 18px;font-weight:600;font-size:16px;min-height:3em;max-width:75ch}
@@ -62,7 +62,7 @@ select{min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius
  .stage.two .view{height:42vh}
 }
 </style>
-</head>
+<style id="unslop">:where(h1,h2,h3,h4,h5,h6,b,strong,th){font-weight:600}</style></head>
 <body>
 <div class="bar"><h1>3D Molecules</h1><span>CHEM 341 · molecules and animated mechanisms · drag to rotate</span></div>
 <div class="wrap">
