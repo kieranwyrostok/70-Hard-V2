@@ -280,6 +280,11 @@ $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   Object.entries(j.data).forEach(([k,v])=>{if(mine(k)&&typeof v==='string')localStorage.setItem(k,v)});location.reload()}
  catch(err){$('setMsg').textContent='That file is not a School backup.'}};
 
+/* ---------- one-time import of progress copied from the claude.ai hubs (Dec 3); never overwrites a hub already used here ---------- */
+if(!localStorage.getItem('school.imported'))fetch('my-progress.json').then(r=>r.ok?r.json():null).then(j=>{if(!j||j.app!=='school')return;let n=0;
+ Object.entries(j.data).forEach(([k,v])=>{if(mine(k)&&typeof v==='string'&&!localStorage.getItem(k)){localStorage.setItem(k,v);n++}});
+ localStorage.setItem('school.imported',j.savedAt||'1');if(n)$('setMsg').textContent=`Brought over your progress from ${n} saved hub file${n===1?'':'s'}.`}).catch(()=>{});
+
 /* ---------- offline ---------- */
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
 $('offline').onclick=async()=>{const b=$('offline');b.disabled=true;b.textContent='Downloading… (about 50 MB)';
