@@ -1,0 +1,299 @@
+<!doctype html><html><head><script>window.__ls=(function(){var P="p:abdeck:",s=null;try{s=window["local"+"Storage"]}catch(e){}function ks(){var a=[];try{for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(P)===0)a.push(k.slice(P.length))}}catch(e){}return a}return{getItem:function(k){try{return s.getItem(P+k)}catch(e){return null}},setItem:function(k,v){if(!s)throw new Error("storage unavailable");s.setItem(P+k,String(v))},removeItem:function(k){try{s.removeItem(P+k)}catch(e){}},clear:function(){ks().forEach(function(k){try{s.removeItem(P+k)}catch(e){}})},key:function(i){return ks()[i]||null},get length(){return ks().length}}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet"><style id="ucalgary-theme">:root{--bg:#ffffff;--surface:#f6f6f6;--ink:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-ink:#ffffff;--chip:#efefef;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root[data-theme=light],:root[data-theme="light"]{--bg:#ffffff;--surface:#f6f6f6;--ink:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-ink:#ffffff;--chip:#efefef;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root:not([data-theme="light"]){--bg:#0f0f10;--surface:#19191b;--ink:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2c;--accent:#ff4d5e;--accent-ink:#0f0f10;--chip:#232325;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root[data-theme=dark],:root[data-theme="dark"]{--bg:#0f0f10;--surface:#19191b;--ink:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2c;--accent:#ff4d5e;--accent-ink:#0f0f10;--chip:#232325;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#ffffff;--surface:#f6f6f6;--ink:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-ink:#ffffff;--chip:#efefef;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}}h1,h2,h3{font-stretch:112%}</style></head><body><div id="__school_bar" style="position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:#d6001c;border-bottom:3px solid #ffcd00;font:600 15px/1 system-ui,sans-serif"><a href="../index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px">&#8592; School dashboard</a></div>
+<title>Topic 5 Acid–Base Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: single study column; a pH-indicator strip is the progress bar, one card at a time, actions pinned under the card. */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#18212b; --muted:#5b6876; --line:#d5dbe2;
+  --accent:#2f5bd3; --accent-ink:#ffffff; --again:#c2410c; --got:#15803d; --chip:#e2e7ee;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10151b; --surface:#19212a; --ink:#e6ebf1; --muted:#97a4b3; --line:#2b3642;
+  --accent:#7d9cf5; --accent-ink:#0d1420; --again:#fb923c; --got:#4ade80; --chip:#232d38; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151b; --surface:#19212a; --ink:#e6ebf1; --muted:#97a4b3; --line:#2b3642;
+  --accent:#7d9cf5; --accent-ink:#0d1420; --again:#fb923c; --got:#4ade80; --chip:#232d38; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header h1{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
+header p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.strip{display:grid;grid-template-columns:repeat(15,1fr);gap:2px;height:14px;border-radius:3px;overflow:hidden}
+.strip span{background:var(--chip);transition:background .3s}
+.meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;min-height:260px;
+  display:flex;flex-direction:column;gap:14px;cursor:pointer;min-width:0}
+.tag{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.q{font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.35;text-wrap:balance}
+.a{border-top:1px dashed var(--line);padding-top:14px;font-size:1.02rem}
+.a p{margin:0 0 8px}.a p:last-child{margin:0}
+.hint{margin-top:auto;color:var(--muted);font-size:.85rem}
+.num{font-family:var(--mono);font-size:.92em}
+.a table{border-collapse:collapse;font-size:.95rem;width:100%}
+.a td{padding:3px 8px 3px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.a td:last-child{font-family:var(--mono);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button,.end button{font:700 1rem var(--display);padding:14px;border-radius:10px;border:0;cursor:pointer}
+.btn-again{background:transparent;color:var(--again);border:2px solid var(--again)!important}
+.btn-got{background:var(--got);color:var(--surface)}
+.btn-show{grid-column:1/-1;background:var(--accent);color:var(--accent-ink)}
+.end{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:10px}
+.end h2{font-family:var(--display);margin:0;font-size:1.3rem}
+.end p{margin:0;color:var(--muted)}
+.end .primary{background:var(--accent);color:var(--accent-ink)}
+.end .secondary{background:var(--chip);color:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Topic 5 · Acid–Base Deck</h1>
+    <p>CHEM 341 Templates 5 &amp; 5b. Answer in your head, reveal, then be honest.</p>
+  </header>
+
+  <div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <div class="meta"><span id="known">0 / 0 mastered</span><span id="left">0 left this round</span></div>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Filter by section"></div>
+
+  <div id="stage"></div>
+
+  <div class="foot">
+    <span>Keys: space = reveal · 1 = again · 2 = got it</span>
+    <span><button id="shuffle">Reshuffle</button> · <button id="reset">Reset mastery</button></span>
+  </div>
+</div>
+
+<script>
+const S = (t)=>`<span class="num">${t}</span>`;
+const CARDS = [
+// ---------- Core ideas
+["Core ideas","What is a Brønsted acid? A Brønsted base?",
+ "<p>Acid = H⁺ (proton) <b>donor</b>. Base = H⁺ <b>acceptor</b>.</p><p>To accept H⁺ the base needs a lone pair to make the new B–H bond.</p>"],
+["Core ideas","Lewis acid vs Lewis base, and how does a Brønsted reaction fit in?",
+ "<p>Lewis acid = electron-pair <b>acceptor</b>. Lewis base = electron-pair <b>donor</b>.</p><p>A Brønsted acid–base reaction is a Lewis reaction: the base donates its lone pair to H, and the H–A bonding pair stays on A.</p>"],
+["Core ideas","Describe the two curved arrows for B:⁻ + H–A → B–H + A:⁻",
+ "<p>Arrow 1: from the <b>base's lone pair</b> to the <b>H</b>.</p><p>Arrow 2: from the <b>H–A bond</b> onto <b>A</b>.</p><p>Arrows always start at electrons.</p>"],
+["Core ideas","The one rule for ranking acidity?",
+ "<p>The <b>more stable the conjugate base</b>, the <b>more acidic</b> the acid.</p><p>So: push arrows, draw the conjugate base, judge its stability. pKa is the result, not the reason.</p>"],
+["Core ideas","Define Ka and pKa. Which direction is a stronger acid?",
+ `<p>Ka = [H₃O⁺][A⁻] / [HA]; pKa = −log Ka.</p><p><b>Lower pKa = stronger acid.</b> Each 1 pKa unit = factor of ${S("10")} in Ka.</p>`],
+["Core ideas","List the factors that stabilize a conjugate base (big ones vs fine-tuning).",
+ "<p><b>Big:</b> resonance, electronegativity, polarizability (atom size), orbital hybridization. Also charge.</p><p><b>Fine-tuning:</b> inductive effects, sterics (solvation).</p>"],
+["Core ideas","Template blanks: To rank acidity look at the stability of the acid's ___. The more stable the ___ the ___ acidic. A ___ EN atom handles a ___ charge better. A ___ formal charge is stabilized by ___. Down a group the ___ atom is ___ polarizable.",
+ "<p>conjugate base · conjugate base · more · more · negative · negative · resonance · larger · more.</p><p>Arrow pushing is how you find the conjugate base.</p>"],
+
+// ---------- Bonds & hybridization
+["Bonds & hybridization","C–C, C=C, C≡C: bond length and bond strength?",
+ `<div class="tbl"><table><tr><td>C–C (1 σ)</td><td>1.54 Å · 88 kcal/mol</td></tr><tr><td>C=C (1 σ + 1 π)</td><td>1.34 Å · 146 kcal/mol</td></tr><tr><td>C≡C (1 σ + 2 π)</td><td>1.20 Å · 200 kcal/mol</td></tr></table></div><p>More bonds → shorter → stronger.</p>`],
+["Bonds & hybridization","% s and % p character of sp³, sp², sp?",
+ `<p>sp³: ${S("25% s / 75% p")} (1 of 4)</p><p>sp²: ${S("33% s / 67% p")} (1 of 3)</p><p>sp: ${S("50% s / 50% p")} (1 of 2)</p>`],
+["Bonds & hybridization","C–H bond length, strength and pKa for ethane, ethene, ethyne?",
+ `<div class="tbl"><table><tr><td>Ethane (sp³)</td><td>1.11 Å · 98 · pKa ~50</td></tr><tr><td>Ethene (sp²)</td><td>1.11 Å · 108 · pKa ~45–50</td></tr><tr><td>Ethyne (sp)</td><td>1.06 Å · 128 · pKa 25</td></tr></table></div>`],
+["Bonds & hybridization","Ethyne has the strongest C–H bond but is the most acidic. Why doesn't bond strength predict acidity?",
+ "<p>Bond strength is <b>homolytic</b> (H• + C•). Acidity is <b>heterolytic</b>: H⁺ leaves and both electrons stay behind.</p><p>What matters is how stable that lone pair is. HF makes the same point: strongest H–X bond, weakest HX acid.</p>"],
+["Bonds & hybridization","Why does more s character stabilize a carbanion?",
+ "<p>s orbitals sit closer to the nucleus (lower energy). A lone pair in an sp orbital (50% s) is held tightly, so the carbon acts more electronegative: sp &gt; sp² &gt; sp³.</p>"],
+
+// ---------- Periodic trends
+["Periodic trends","pKa of HF, H₂O, NH₃, CH₄? What's the trend and why?",
+ `<p>${S("3.1 · 15.7 · 38 · 48")}</p><p>Across a row, the <b>more electronegative</b> atom holds the negative charge better, so F⁻ is the most stable base and HF the most acidic.</p>`],
+["Periodic trends","pKa of HF, HCl, HBr, HI? What wins here?",
+ `<p>${S("3 · −8 · −9 · −10")}</p><p>Down a group, <b>size / polarizability beats electronegativity</b>. I⁻ spreads its charge over a huge volume.</p>`],
+["Periodic trends","H₂O (pKa 15.7) vs H₂S (pKa 7): which factor explains it?",
+ "<p>Size / polarizability. S is bigger than O, so HS⁻ is more stable than HO⁻ (same group → size wins).</p>"],
+["Periodic trends","Quick rule: same row vs same group?",
+ "<p><b>Same row</b> → electronegativity decides.</p><p><b>Same group</b> → size (polarizability) decides.</p>"],
+["Core ideas","Rank as acids: H₃O⁺, H₂O, OH⁻. What principle?",
+ `<p>H₃O⁺ (${S("−1.7")}) ≫ H₂O (${S("15.7")}) ≫ OH⁻.</p><p>Same atom: <b>more positive charge = more acidic</b>. Losing H⁺ from a cation gives a neutral, comfortable base.</p>`],
+
+// ---------- pKa table
+["pKa table","pKa ≈ 45–50: which H's?","<p>Alkane and alkene C–H.</p>"],
+["pKa table","pKa ≈ 35: which H's?","<p>Amines (N–H) and H₂.</p>"],
+["pKa table","pKa ≈ 30: which H?","<p>α-H of an <b>amide</b>.</p>"],
+["pKa table","pKa ≈ 25: which H?","<p>Terminal alkyne C–H (ethyne). Ester α-H also sits around here.</p>"],
+["pKa table","pKa ≈ 20: which H?","<p>α-H of ketones and aldehydes. (Esters are ~25 and amides ~30, so not every carbonyl sits here.)</p>"],
+["pKa table","pKa ≈ 15: which H?","<p>Alcohols (O–H). Water is 15.7.</p>"],
+["pKa table","pKa ≈ 10: which five?","<p>Phenol, thiol, ammonium ion (R₃NH⁺), HCN, HCO₃⁻.</p>"],
+["pKa table","pKa ≈ 5 (and a bit lower): which H's?","<p>Carboxylic acid O–H (~4–5). HF ≈ 3.</p>"],
+["pKa table","pKa below 0: name five.","<p>H₃O⁺, H₂SO₄, HCl, HBr, HI.</p>"],
+["pKa table","Rule of thumb: when can a base fully deprotonate an acid?",
+ `<p>When the base's <b>conjugate acid</b> has a pKa about <b>${S("5")} or more higher</b> than the acid. That's ≥ ${S("10⁵")} : 1 toward products.</p><p>Ex: R₂N⁻ (R₂NH ~35) easily deprotonates an alcohol (~15).</p>`],
+
+// ---------- Resonance & enolates
+["Enolates","What is an enolate?",
+ "<p>The carbanion made by removing an <b>α-H</b> (H on the carbon next to C=O). The negative charge is delocalized by resonance onto the carbonyl <b>oxygen</b>.</p>"],
+["Enolates","Why isn't the aldehyde H (on the C=O carbon) the acidic one?",
+ "<p>Removing it leaves the lone pair in an <b>sp² orbital in the molecular plane</b>, perpendicular to the C=O π system. No overlap, no resonance.</p><p>An α-H's lone pair can sit in a p orbital that lines up with the π bond.</p>"],
+["Enolates","\"Which H forms the most stable enolate?\" vs \"Which H is most acidic?\" — related?",
+ "<p>Same question. The most stable conjugate base marks the most acidic H.</p>"],
+["Enolates","Which H is most acidic in CH₃COCH₂COCH₃ (2,4-pentanedione), and why?",
+ `<p>The CH₂ <b>between the two C=O</b> (pKa ≈ ${S("9")}). Its enolate spreads the charge onto <b>both</b> oxygens.</p>`],
+["Enolates","α-H pKa: aldehyde, ketone, ester, amide? Explain the trend.",
+ `<p>${S("~17 · ~20 · ~25 · ~30")}</p><p>The OR of an ester and NR₂ of an amide donate a lone pair into the C=O by resonance. The carbonyl is already electron-rich, so it accepts the enolate charge poorly. N donates more than O, so amides are least acidic.</p>`],
+["Phenoxide resonance","Phenol (pKa 10) vs cyclohexanol (~16): why the gap?",
+ "<p>Phenoxide's negative charge delocalizes into the ring by resonance. Cyclohexoxide's charge is stuck on O.</p>"],
+["Phenoxide resonance","In phenoxide, where can the negative charge go?",
+ "<p>The O, the two <b>ortho</b> carbons and the <b>para</b> carbon. Never meta.</p>"],
+["Phenoxide resonance","pKa: phenol, 3-nitrophenol, 4-nitrophenol, 2,4-dinitrophenol, 2,4,6-trinitrophenol?",
+ `<p>${S("10.0 · 8.4 · 7.2 · 4.1 · 0.4")}</p><p>Ortho/para NO₂ takes the charge onto its own O by resonance. Meta NO₂ only helps inductively, so it helps less.</p>`],
+
+// ---------- Induction & sterics
+["Induction & sterics","What is the inductive effect?",
+ "<p>An electronegative group pulls electron density through <b>σ bonds</b>, spreading out and stabilizing the conjugate base's negative charge. It fades with distance and is a fine-tuning effect next to resonance.</p>"],
+["Induction & sterics","pKa: acetic, chloroacetic, fluoroacetic, difluoroacetic, trifluoroacetic acid?",
+ `<p>${S("4.76 · 2.86 · 2.59 · 1.24 · 0.23")}</p><p>More electronegative and more EW groups → more acidic. The effects add up.</p>`],
+["Induction & sterics","pKa: butanoic acid vs 2-, 3-, 4-chlorobutanoic acid? Takeaway?",
+ `<p>Butanoic ${S("4.82")} · 2-Cl ${S("2.86")} · 3-Cl ${S("4.05")} · 4-Cl ${S("4.52")}</p><p>Beyond about <b>3 atoms</b> from the acidic site, inductive effects are negligible.</p>`],
+["Induction & sterics","How does a nitrile (–C≡N) affect a nearby acid?",
+ `<p>Strong inductive withdrawal (sp C bonded to N) stabilizes the conjugate base.</p><p>Cyanoacetic acid pKa ≈ ${S("2.5")} vs acetic ${S("4.76")}.</p>`],
+["Induction & sterics","How do sterics change acidity?",
+ `<p>Bulky groups block water from surrounding (solvating) the conjugate base anion. Poorer solvation → less stable → less acidic.</p><p>Methanol ≈ ${S("15.5")} vs tert-butanol ≈ ${S("18")}.</p>`],
+
+// ---------- Equilibrium & pH
+["Equilibrium & pH","Which side of an acid–base equilibrium is favoured?",
+ "<p>The side with the <b>weaker acid (higher pKa)</b>, which is the same as the side with the <b>more stable base</b>. Two views of one statement.</p>"],
+["Equilibrium & pH","How do you get Keq from pKa values?",
+ `<p>Keq = 10^(pKa of product-side acid − pKa of reactant-side acid).</p><p>Positive exponent → products favoured. Calculate it, don't round to \"about a million\".</p>`],
+["Equilibrium & pH","Henderson–Hasselbalch equation, and the ratio form?",
+ "<p>pH = pKa + log([A⁻]/[HA])</p><p>[A⁻]/[HA] = 10^(pH − pKa)</p>"],
+["Equilibrium & pH","pH = pKa. Ratio?","<p>1 : 1. 50% / 50%. A buffer.</p>"],
+["Equilibrium & pH","pH is 1 unit above pKa. Ratio and percentages?",
+ `<p>[A⁻]:[HA] = 10 : 1 → ${S("90.9%")} deprotonated, ${S("9.1%")} protonated (template rounds to 90/10).</p>`],
+["Equilibrium & pH","pH is 2 units above pKa. Ratio and percentages?",
+ `<p>100 : 1 → ${S("99.0%")} deprotonated, ${S("1.0%")} protonated.</p>`],
+["Equilibrium & pH","Shortcut: pH below vs above pKa?",
+ "<p>pH &lt; pKa → mostly <b>protonated</b> (H on).</p><p>pH &gt; pKa → mostly <b>deprotonated</b> (H off).</p>"],
+["Equilibrium & pH","What form is an amino acid in at pH 7, and why?",
+ "<p>Zwitterion: H₃N⁺–CHR–COO⁻.</p><p>COOH pKa ≈ 2 (7 &gt; 2 → loses H). NH₃⁺ pKa ≈ 9–10 (7 &lt; 9.6 → keeps H). The neutral H₂N–CHR–COOH form essentially never exists.</p>"],
+["Equilibrium & pH","Glycine's amine is protonated at pH 7. How can it still get N-methylated in the body?",
+ "<p>The enzyme's <b>microenvironment</b> shifts pKa values. A nonpolar pocket destabilizes the charged NH₃⁺, or a positioned basic residue removes the H⁺, so a free, nucleophilic NH₂ is available. Bulk pH ≠ active-site pH.</p>"],
+
+// ---------- Basicity
+["Basicity","How do you judge how strong a base is?",
+ "<p>Look at its <b>conjugate acid</b>. Higher pKa of the conjugate acid (pKaH) → stronger base. The more stable the conjugate acid, the weaker the base.</p><p>No lone pair → not a base.</p>"],
+["Basicity","Strongest base: CH₃⁻, H₂N⁻, HO⁻, F⁻? And most acidic of CH₄, NH₃, H₂O, HF?",
+ `<p>Base: <b>CH₃⁻</b> (CH₄ pKa ${S("48")}). Order CH₃⁻ &gt; H₂N⁻ &gt; HO⁻ &gt; F⁻.</p><p>Acid: <b>HF</b>. The two orders are mirror images.</p>`],
+["Basicity","CH₃CH₂NH₂ (pKaH 10.7) vs CF₃CH₂NH₂ (pKaH 5.7): stronger base, why, by how much?",
+ `<p><b>Ethylamine</b>. CF₃ pulls density from N inductively, so the lone pair is less available and the ammonium is destabilized.</p><p>ΔpKaH = 5 → ${S("10⁵ = 100,000×")} stronger.</p>`],
+
+// ---------- Practice problems
+["Practice","CH₃SH + CH₃O⁻ ⇌ CH₃S⁻ + CH₃OH. Direction and Keq? (CH₃SH ≈ 10, CH₃OH ≈ 15.5)",
+ `<p><b>Right.</b> Keq = 10^(15.5 − 10) = 10^5.5 = ${S("316,228")}.</p><p>S⁻ is bigger and more polarizable, so it's the more stable base.</p>`],
+["Practice","NH₃ + HO⁻ ⇌ NH₂⁻ + H₂O. Direction and Keq? (NH₃ 38, H₂O 15.7)",
+ `<p><b>Left, hugely.</b> Keq = 10^(15.7 − 38) = 10^−22.3 = ${S("5.01 × 10⁻²³")}.</p><p>HO⁻ is far too weak to make NH₂⁻.</p>`],
+["Practice","Acetic acid (4.76) + NH₃ (NH₄⁺ 9.25). Direction and Keq?",
+ `<p><b>Right.</b> Keq = 10^(9.25 − 4.76) = 10^4.49 = ${S("30,903")}.</p>`],
+["Practice","HCN (9.2) + HO⁻ (H₂O 15.7). Keq?",
+ `<p>Keq = 10^6.5 = ${S("3,162,278")}. Goes right.</p>`],
+["Practice","Will NaHCO₃ deprotonate phenol (10.0)? (H₂CO₃ 6.4)",
+ `<p><b>No.</b> Keq = 10^(6.4 − 10.0) = 10^−3.6 = ${S("2.51 × 10⁻⁴")}.</p><p>That's why bicarbonate separates carboxylic acids (~4–5, which it does deprotonate) from phenols.</p>`],
+["Practice","Ethanol (16) + NaNH₂ (NH₃ 38). Keq?",
+ `<p>Keq = 10^22. Goes completely right.</p>`],
+["Practice","Acetone α-H (20) + ethoxide (EtOH 16). Where does it lie?",
+ `<p>Keq = 10^(16 − 20) = 10^−4 = ${S("0.0001")}. Mostly <b>left</b>: only a small amount of enolate forms.</p>`],
+["Practice","Salicylic acid (2-hydroxybenzoic acid) + 1 equiv NaOH: which H goes? With 2 equiv? With NaHCO₃?",
+ "<p><b>1 equiv:</b> the COOH (pKa ~3) → carboxylate, phenol OH intact.</p><p><b>2 equiv:</b> both → dianion (COO⁻ and O⁻).</p><p><b>NaHCO₃</b> (H₂CO₃ 6.4): only the COOH. Too weak for the phenol.</p>"],
+["Practice","Acetic acid (4.76) at pH 7.4: ratio and % deprotonated?",
+ `<p>[A⁻]/[HA] = 10^2.64 = ${S("436.5 : 1")} → ${S("99.77%")} deprotonated.</p>`],
+["Practice","Glycine at pH 7 (COOH 2.34, NH₃⁺ 9.60): ratio at each site?",
+ `<p>COO⁻ : COOH = 10^4.66 = ${S("45,709 : 1")}.</p><p>NH₃⁺ : NH₂ = 10^2.60 = ${S("398.1 : 1")} → ${S("99.75%")} protonated.</p>`],
+["Practice","What pH makes phenol (pKa 10.0) exactly 99% deprotonated?",
+ `<p>99 : 1 ≈ 100 : 1 → pH ≈ pKa + 2 = ${S("12.0")} (exactly 10 + log 99 = ${S("12.00")}).</p>`],
+["Practice","Rank most → least acidic: ethanol, acetic acid, phenol, water.",
+ `<p>Acetic (${S("4.76")}) &gt; phenol (${S("10")}) &gt; water (${S("15.7")}) &gt; ethanol (${S("~16")}).</p>`],
+["Practice","Rank least → most acidic (H shown): CH₃CH₃, CH₃NH₂ (N–H), CH₃OH (O–H). Reason?",
+ "<p>CH₃CH₃ (~50) &lt; CH₃NH₂ (~35–40) &lt; CH₃OH (~15.5).</p><p>Same row: C &lt; N &lt; O in electronegativity.</p>"],
+["Practice","Most acidic H in HO–CH₂CH₂–COOH?",
+ "<p>The <b>COOH</b> O–H (~4.5). Its carboxylate is resonance-stabilized over two O; the alcohol O–H (~16) is not.</p>"],
+];
+
+const DECK = CARDS.map((c,i)=>({id:i,cat:c[0],q:c[1],a:c[2]}));
+const CATS = ["All",...new Set(DECK.map(c=>c.cat))];
+const KEY="topic5-mastered-v1";
+let mastered = new Set();
+try{ mastered = new Set(JSON.parse(__ls.getItem(KEY)||"[]")); }catch(e){}
+function save(){ try{ __ls.setItem(KEY,JSON.stringify([...mastered])); }catch(e){} }
+
+let cat="All", queue=[], missed=new Set(), revealed=false;
+const $=(id)=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>DECK.filter(c=>cat==="All"||c.cat===cat);
+
+function startRound(ids){
+  queue = shuffle(ids ? DECK.filter(c=>ids.has(c.id)) : pool().slice());
+  missed = new Set(); revealed=false; render();
+}
+
+const PH=["#d7263d","#e4572e","#f08a24","#f5b700","#e6d32a","#b5d33d","#6fbf4a","#2fa84f","#1d9a8a","#1f87b4","#2f63c0","#4a4fb5","#6a3fa8","#7d2f8f","#5e2a6b"];
+function stats(){
+  const p=pool(), k=p.filter(c=>mastered.has(c.id)).length;
+  $("known").textContent=`${k} / ${p.length} mastered`;
+  $("left").textContent=`${queue.length} left this round`;
+  const filled=Math.round(15*k/Math.max(p.length,1));
+  $("strip").innerHTML=PH.map((c,i)=>`<span style="${i<filled?`background:${c}`:""}"></span>`).join("");
+}
+
+function render(){
+  stats();
+  const st=$("stage");
+  if(!queue.length){
+    const n=missed.size;
+    st.innerHTML=`<div class="end"><h2>Round done</h2><p>${n?`You hit "Again" on ${n} card${n>1?"s":""}. Drill those until they stick.`:"Clean round. Run it again tomorrow to lock it in."}</p>
+      ${n?`<button class="primary" id="drill">Drill the ${n} I missed</button>`:""}
+      <button class="${n?"secondary":"primary"}" id="again-all">Run the whole set again</button></div>`;
+    if(n) $("drill").onclick=()=>startRound(new Set(missed));
+    $("again-all").onclick=()=>startRound();
+    return;
+  }
+  const c=queue[0];
+  st.innerHTML=`<div class="card" id="card" tabindex="0" role="button" aria-label="Reveal answer">
+      <div class="tag">${c.cat}${mastered.has(c.id)?" · mastered":""}</div>
+      <div class="q">${c.q}</div>
+      ${revealed?`<div class="a">${c.a}</div>`:`<div class="hint">Say the answer, then tap to check.</div>`}
+    </div>
+    <div class="actions" style="margin-top:12px">
+      ${revealed?`<button class="btn-again" id="b-again">Again</button><button class="btn-got" id="b-got">Got it</button>`
+               :`<button class="btn-show" id="b-show">Show answer</button>`}
+    </div>`;
+  $("card").onclick=()=>{ if(!revealed){revealed=true;render();} };
+  if(revealed){ $("b-again").onclick=again; $("b-got").onclick=got; }
+  else $("b-show").onclick=()=>{revealed=true;render();};
+}
+function again(){ const c=queue.shift(); missed.add(c.id); mastered.delete(c.id); save();
+  queue.splice(Math.min(queue.length,3+Math.floor(Math.random()*3)),0,c); revealed=false; render(); }
+function got(){ const c=queue.shift(); if(!missed.has(c.id)) mastered.add(c.id); save(); revealed=false; render(); }
+
+$("chips").innerHTML=CATS.map(x=>`<button class="chip" aria-pressed="${x===cat}" data-c="${x}">${x}</button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest(".chip"); if(!b) return; cat=b.dataset.c;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===cat)); startRound();};
+$("shuffle").onclick=()=>startRound();
+$("reset").onclick=()=>{ mastered.clear(); save(); stats(); render(); };
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest(".chip,.foot")) return;
+  if(e.key===" "){e.preventDefault(); if(queue.length&&!revealed){revealed=true;render();}}
+  else if(revealed&&e.key==="1") again();
+  else if(revealed&&e.key==="2") got();
+});
+startRound();
+</script>
+
+</body></html>

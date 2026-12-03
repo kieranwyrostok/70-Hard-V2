@@ -1,0 +1,351 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orgo Mechanism Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#151515,#ededed);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e2e2e2,#2c2c2e);--card:light-dark(#f6f6f6,#19191b);--red:#d6001c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.bar{background:var(--red);color:#fff;padding:14px max(5vw,16px);font-weight:700;font-size:15px;border-bottom:5px solid #ffcd00}
+.bar span{opacity:.85;font-weight:500}
+main{max-width:860px;margin:0 auto;padding:28px max(5vw,16px) 90px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;font-stretch:115%;margin:0 0 6px;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-stretch:110%;margin:34px 0 10px;padding-top:14px;border-top:2px solid var(--ink)}
+h3{font-size:19px;margin:24px 0 8px}
+p,li{max-width:70ch}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+time,[data-atom=mention]{color:var(--mute)}
+figure[data-embed]{display:none}
+code{overflow-wrap:anywhere}
+</style></head><body><div id="__school_bar" style="position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:#d6001c;border-bottom:3px solid #ffcd00;font:600 15px/1 system-ui,sans-serif"><a href="../index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px">&#8592; School dashboard</a></div><div class="bar">CHEM 341 <span>· Doc</span></div><main><h1 id="orgo-mechanism-cheat-sheet">Orgo Mechanism Cheat Sheet</h1>
+<p><em>November 2, 2026</em></p>
+<h2 id="the-4-step-method">The 4-step method</h2>
+<p>Run every "predict the product" question through these four steps, in
+order.</p>
+<ol type="1">
+<li><strong>Find the functional group.</strong> What on the starting
+material can react, and what carbon is it on (1°, 2°, 3°)? Is it a
+stereocentre?</li>
+<li><strong>Name the reagent's job.</strong> Every reagent does one
+thing (see the reagent tables below). Extra reagents like pyridine or
+Et₃N are usually just bases mopping up acid.</li>
+<li><strong>Pick the mechanism.</strong> Use the decision chart:
+substrate, then reagent, then conditions.</li>
+<li><strong>Fix stereo and regiochemistry.</strong> SN2 inverts, SN1
+scrambles, E2 needs anti-periplanar H, and the base size picks Zaitsev
+or Hofmann.</li>
+</ol>
+<p><strong>Worked example:</strong> Butan-2-ol (OH on a wedge) + SOCl₂ /
+Et₃N. Alcohol on a 2° carbon → SOCl₂ swaps OH for Cl → SN2 → inversion.
+Product: 2-chlorobutane with Cl on a <strong>dash</strong>.</p>
+<h2 id="mechanism-decision-chart">Mechanism decision chart</h2>
+<p>Read it top down: find the carbon, then find the reagent's row. Quick
+hook: 1° = 2, 3° = 1, strong base = E2, heat = E.</p>
+<h2 id="allylic-and-benzylic-exceptions">Allylic and benzylic
+exceptions</h2>
+<p>The main exception to the chart above. <strong>Allylic</strong> = the
+carbon next to a C=C (C=C–<strong>C</strong>–LG).
+<strong>Benzylic</strong> = the carbon next to a benzene ring
+(Ph–<strong>C</strong>–LG). A carbocation there is resonance-stabilized,
+so treat the carbon as one step more stable than its degree.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Normal carbon</th>
+<th>Allylic or benzylic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1°</td>
+<td>SN2 only, no carbocation</td>
+<td>SN2 and SN1/E1 both possible</td>
+</tr>
+<tr class="even">
+<td>2°</td>
+<td>Reagent decides</td>
+<td>SN1/E1 much faster; SN2 still works</td>
+</tr>
+<tr class="odd">
+<td>3°</td>
+<td>No SN2</td>
+<td>SN1/E1, very fast</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>SN2 is faster too:</strong> the π system stabilizes the SN2
+transition state, so 1° allylic and benzylic halides beat ordinary 1°
+halides.</li>
+<li><strong>Elimination prefers conjugation:</strong> if removing an H
+gives a C=C conjugated with a ring or another C=C, that alkene is the
+major product.</li>
+<li><strong>Allylic shift in SN1:</strong> the allylic cation carries +
+at both ends, so the nucleophile can attack either one and give two
+products.</li>
+<li><strong>Not the same as vinyl or aryl halides:</strong> a leaving
+group directly on a C=C carbon or a ring carbon (sp²) does none of SN1,
+SN2, E1 or E2.</li>
+</ul>
+<h2 id="reagent-classification">Reagent classification</h2>
+<p>Step 2 of the chart: sort the reagent by how good a nucleophile it is
+versus how strong a base.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Type</th>
+<th>Examples</th>
+<th>Usually gives</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Strong nucleophile, weak base</td>
+<td>I⁻, Br⁻, Cl⁻, CN⁻, N₃⁻, RS⁻, RSH</td>
+<td>SN2</td>
+</tr>
+<tr class="even">
+<td>Strong base, small</td>
+<td>OH⁻, CH₃O⁻, EtO⁻</td>
+<td>SN2 on 1°; E2 on 2°/3°</td>
+</tr>
+<tr class="odd">
+<td>Strong base, bulky</td>
+<td>t-BuOK, LDA, DBU</td>
+<td>E2, Hofmann alkene</td>
+</tr>
+<tr class="even">
+<td>Weak nucleophile and weak base</td>
+<td>H₂O, ROH (often with acid)</td>
+<td>SN1/E1 on 2°/3°</td>
+</tr>
+<tr class="odd">
+<td>Strong acid + heat</td>
+<td>H₂SO₄ or H₃PO₄, Δ</td>
+<td>E1 (alcohol dehydration), Zaitsev</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Condition clues:</strong> heat (Δ) pushes toward elimination.
+Polar aprotic solvents (DMSO, DMF, acetone) favour SN2. Polar protic
+solvents (H₂O, alcohols) favour SN1/E1.</p>
+<h2 id="zaitsev-vs-hofmann">Zaitsev vs Hofmann</h2>
+<p>When more than one β-carbon has an H, base size decides which H is
+removed and so where the C=C lands.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Zaitsev</th>
+<th>Hofmann</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Alkene formed</td>
+<td>More substituted (more stable)</td>
+<td>Less substituted</td>
+</tr>
+<tr class="even">
+<td>Which H is removed</td>
+<td>Inner H on the more substituted β-carbon</td>
+<td>Outer, least hindered H</td>
+</tr>
+<tr class="odd">
+<td>When</td>
+<td>Small bases (OH⁻, EtO⁻, MeO⁻), all E1</td>
+<td>Bulky bases (t-BuOK, LDA)</td>
+</tr>
+<tr class="even">
+<td>2-bromobutane gives</td>
+<td>But-2-ene (CH₃CH=CHCH₃)</td>
+<td>But-1-ene (CH₂=CHCH₂CH₃)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Memory hook:</strong> small base, inside H, more substituted
+alkene. Big base, outside H, less substituted alkene.</p>
+<h2 id="stereochemistry-by-mechanism">Stereochemistry by mechanism</h2>
+<p>Step 4: once you know the mechanism, the stereo outcome follows.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Mechanism</th>
+<th>Stereo outcome</th>
+<th>Watch for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SN2</td>
+<td>Inversion (wedge → dash)</td>
+<td>One step, backside attack</td>
+</tr>
+<tr class="even">
+<td>SN1</td>
+<td>Racemic mix at that carbon</td>
+<td>Carbocation can rearrange (hydride or methyl shift)</td>
+</tr>
+<tr class="odd">
+<td>E2</td>
+<td>H and leaving group must be anti-periplanar</td>
+<td>In cyclohexanes both must be axial</td>
+</tr>
+<tr class="even">
+<td>E1</td>
+<td>Zaitsev, trans alkene usually favoured</td>
+<td>Carbocation can rearrange</td>
+</tr>
+<tr class="odd">
+<td>Nucleophilic addition to C=O</td>
+<td>New stereocentre is racemic</td>
+<td>Flat carbonyl, attack from either face</td>
+</tr>
+</tbody>
+</table>
+<h2 id="alcohol-reagent-cheat-sheet">Alcohol reagent cheat sheet</h2>
+<p>The reagents that show up most often on alcohols, and what each one
+does.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Reagent</th>
+<th>Product</th>
+<th>Stereo / notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>SOCl₂ / pyridine or Et₃N</td>
+<td>R–Cl</td>
+<td>SN2, inversion; 1° and 2° only</td>
+</tr>
+<tr class="even">
+<td>PBr₃</td>
+<td>R–Br</td>
+<td>SN2, inversion; 1° and 2° only</td>
+</tr>
+<tr class="odd">
+<td>HBr or HCl</td>
+<td>R–X</td>
+<td>SN2 on 1°; SN1 on 2°/3° (racemic, may rearrange)</td>
+</tr>
+<tr class="even">
+<td>TsCl / pyridine</td>
+<td>R–OTs (good leaving group)</td>
+<td>Retention: the C–O bond is not broken</td>
+</tr>
+<tr class="odd">
+<td>H₂SO₄, heat</td>
+<td>Alkene</td>
+<td>E1, Zaitsev, may rearrange</td>
+</tr>
+<tr class="even">
+<td>PCC</td>
+<td>1° → aldehyde; 2° → ketone</td>
+<td>Stops at the aldehyde</td>
+</tr>
+<tr class="odd">
+<td>Jones (CrO₃ or Na₂Cr₂O₇, H₂SO₄)</td>
+<td>1° → carboxylic acid; 2° → ketone</td>
+<td>3° alcohols do not oxidize</td>
+</tr>
+<tr class="even">
+<td>NaH</td>
+<td>Alkoxide (RO⁻)</td>
+<td>Then add R′–X for an ether (Williamson, SN2)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sn1-vs-sn2-vs-e1-vs-e2-what-favours-each">SN1 vs SN2 vs E1 vs
+E2: what favours each</h2>
+<p>The four mechanisms side by side. Find the column where most of your
+clues land.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>SN1</th>
+<th>SN2</th>
+<th>E1</th>
+<th>E2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Substrate</td>
+<td>3° &gt; 2° (allylic/benzylic too)</td>
+<td>Methyl &gt; 1° &gt; 2°; never 3°</td>
+<td>3° &gt; 2°</td>
+<td>3° &gt; 2° &gt; 1°</td>
+</tr>
+<tr class="even">
+<td>Reagent</td>
+<td>Weak nucleophile (H₂O, ROH)</td>
+<td>Strong nucleophile (I⁻, CN⁻, N₃⁻, RS⁻)</td>
+<td>Weak base (H₂O, ROH, acid)</td>
+<td>Strong base (OH⁻, RO⁻, t-BuOK)</td>
+</tr>
+<tr class="odd">
+<td>Leaving group</td>
+<td>Good LG needed</td>
+<td>Good LG needed</td>
+<td>Good LG needed</td>
+<td>Good LG needed</td>
+</tr>
+<tr class="even">
+<td>Solvent</td>
+<td>Polar protic</td>
+<td>Polar aprotic (DMSO, DMF, acetone)</td>
+<td>Polar protic</td>
+<td>Less critical; often the base's alcohol</td>
+</tr>
+<tr class="odd">
+<td>Temperature</td>
+<td>Low to moderate</td>
+<td>Low to moderate</td>
+<td>Heat</td>
+<td>Heat</td>
+</tr>
+<tr class="even">
+<td>Steps</td>
+<td>2, carbocation</td>
+<td>1, concerted</td>
+<td>2, carbocation</td>
+<td>1, concerted</td>
+</tr>
+<tr class="odd">
+<td>Rate law</td>
+<td>k[R–LG]</td>
+<td>k[R–LG][Nu]</td>
+<td>k[R–LG]</td>
+<td>k[R–LG][base]</td>
+</tr>
+<tr class="even">
+<td>Stereo</td>
+<td>Racemic</td>
+<td>Inversion</td>
+<td>Zaitsev, trans favoured</td>
+<td>Anti-periplanar H and LG</td>
+</tr>
+<tr class="odd">
+<td>Rearrangement?</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pairs to remember:</strong></p>
+<ul>
+<li><strong>SN1 and E1</strong> share the same slow step (carbocation
+formation), so they compete. Heat pushes toward E1.</li>
+<li><strong>SN2 and E2</strong> both need a strong reagent. Nucleophile
+strength favours SN2; base strength, bulk and heat favour E2.</li>
+<li>A good leaving group speeds up all four. It never decides between
+them.</li>
+</ul>
+</main></body></html>

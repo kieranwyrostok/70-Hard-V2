@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Molecules</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lab model kit you can spin, quiet and precise
+   IDEA: the CHEM 341 molecular model box, sorted by topic
+   PICTURE: the live 3D model itself, large, with R/S tags on stereocentres
+   COLOUR and TYPE: School red #d6001c + gold #ffcd00 on white/near-black; CPK atom colours in the model; Archivo
+   LAYOUT: red bar, topic list left, model right with controls under it; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e4e4e4,#2a2a2c);--card:light-dark(#f6f6f6,#19191b);--red:#d6001c;--gold:#ffcd00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+.bar{background:var(--red);color:#fff;padding:12px max(3vw,14px);border-bottom:5px solid var(--gold);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bar h1{margin:0;font-size:24px;font-stretch:118%;font-weight:800;line-height:1.1}
+.bar span{opacity:.88;font-size:14px}
+.wrap{flex:1;display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0}
+aside{border-right:1px solid var(--line);overflow-y:auto;padding:12px 12px 70px}
+aside input{width:100%;min-height:42px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+aside input:focus{outline:none;border-color:var(--red)}
+aside h2{font-size:13px;font-weight:700;color:var(--mute);margin:16px 4px 6px}
+.mol{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+.mol:hover{background:var(--card)}
+.mol[aria-current=true]{background:var(--red);color:#fff;font-weight:700}
+.mol:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{display:flex;flex-direction:column;min-height:0;padding-bottom:70px}
+.head{padding:14px 18px 8px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.head h2{margin:0;font-size:clamp(24px,3vw,32px);line-height:1.1;font-stretch:112%;font-weight:800}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--gold);color:#111}
+.tag.mute{background:var(--line);color:var(--ink)}
+.note{margin:0 18px 10px;color:var(--mute);font-size:15px;max-width:75ch}
+.stage{flex:1;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:0 18px;min-height:360px}
+.stage.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.view{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--card);min-height:340px;overflow:hidden}
+.view .cap{position:absolute;left:10px;top:8px;z-index:2;font-size:13px;font-weight:700;background:var(--bg);padding:2px 8px;border-radius:6px;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view .busy{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;z-index:1;pointer-events:none;text-align:center;padding:20px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 12px;align-items:center}
+.step{margin:0 18px;font-weight:600;font-size:16px;min-height:3em;max-width:75ch}
+.step b{color:var(--red)}
+.seg{display:flex;gap:0;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:40px;padding:0 12px;background:var(--bg);color:var(--ink);font:600 14px Archivo,system-ui;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Archivo,system-ui;cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+select{min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;max-width:260px}
+.own{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.own input{flex:1 1 160px}
+.own button{min-height:42px}
+.err{color:var(--red);font-size:14px;margin:6px 4px 0}
+@media(max-width:760px){
+ body{display:block}
+ .wrap{display:block}
+ aside{border-right:0;border-bottom:1px solid var(--line);max-height:44vh;padding-bottom:12px}
+ .stage,.stage.two{grid-template-columns:minmax(0,1fr);min-height:0}
+ .view{height:62vh;min-height:300px}
+ .stage.two .view{height:42vh}
+}
+</style>
+</head>
+<body>
+<div class="bar"><h1>3D Molecules</h1><span>CHEM 341 · molecules and animated mechanisms · drag to rotate</span></div>
+<div class="wrap">
+<aside aria-label="Molecule list">
+  <input id="find" type="search" placeholder="Search molecules" aria-label="Search molecules" autocomplete="off">
+  <div id="list"></div>
+  <h2>Build your own</h2>
+  <div class="own"><input id="smi" type="text" placeholder="SMILES, e.g. CC[C@H](C)Br" aria-label="SMILES string" autocomplete="off" spellcheck="false"><button class="btn" id="go" type="button">Build</button></div>
+  <p class="err" id="smiErr" role="status"></p>
+</aside>
+<main>
+  <div class="head"><h2 id="name">Loading…</h2><div class="tags" id="tags"></div></div>
+  <p class="note" id="note"></p>
+  <p class="step" id="step" aria-live="polite" hidden></p>
+  <div class="stage" id="stage">
+    <div class="view" id="v1"><span class="cap" id="cap1"></span><div class="busy" id="busy1">Loading the 3D engine…</div></div>
+    <div class="view" id="v2" hidden><span class="cap" id="cap2"></span><div class="busy" id="busy2"></div></div>
+  </div>
+  <div class="ctl" id="molCtl">
+    <div class="seg" id="styleSeg" role="group" aria-label="Display style">
+      <button type="button" data-style="ball" aria-pressed="true">Ball &amp; stick</button><button type="button" data-style="stick" aria-pressed="false">Stick</button><button type="button" data-style="space" aria-pressed="false">Space-filling</button>
+    </div>
+    <button class="btn" id="hBtn" type="button" aria-pressed="true">Hydrogens</button>
+    <button class="btn" id="lblBtn" type="button" aria-pressed="true">R/S labels</button>
+    <button class="btn" id="spinBtn" type="button" aria-pressed="false">Spin</button>
+    <button class="btn" id="confBtn" type="button">New conformer</button>
+    <button class="btn" id="resetBtn" type="button">Reset view</button>
+    <button class="btn" id="cmpBtn" type="button" aria-pressed="false">Compare</button>
+    <select id="cmpSel" aria-label="Molecule to compare" hidden></select>
+  </div>
+  <div class="ctl rx" id="rxCtl" hidden>
+    <button class="btn" id="playBtn" type="button" aria-pressed="false">Play</button>
+    <input type="range" id="scrub" min="0" max="59" value="0" aria-label="Reaction progress" style="flex:1 1 200px;accent-color:#d6001c">
+    <div class="seg" role="group" aria-label="Speed"><button type="button" data-sp="0.5" aria-pressed="false">Slow</button><button type="button" data-sp="1" aria-pressed="true">Normal</button></div>
+    <button class="btn" id="faceBtn" type="button" hidden>Attack the other face</button>
+  </div>
+</main>
+</div>
+<a href="final.html" aria-label="Back to the CHEM 341 Final Exam Hub" style="position:fixed;left:12px;bottom:12px;z-index:50;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#d6001c;color:#fff;font:600 14px/1 system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">&#8592; Hub</a>
+<script src="https://cdn.jsdelivr.net/npm/3dmol@2.5.3/build/3Dmol-min.js"></script>
+<script type="module">
+const MOLS=[
+ ['Stereochemistry',[
+  ['butan2olA','Butan-2-ol (enantiomer 1)','CC[C@@H](C)O','One stereocentre. Compare it with enantiomer 2: mirror images that can’t be superimposed.','butan2olB'],
+  ['butan2olB','Butan-2-ol (enantiomer 2)','CC[C@H](C)O','The mirror image of enantiomer 1. Same connectivity, opposite configuration.','butan2olA'],
+  ['brbutane','2-Bromobutane','CC[C@@H](C)Br','Classic SN2 substrate: backside attack inverts this stereocentre.'],
+  ['alanine','Alanine','C[C@@H](C(=O)O)N','Amino acid with one stereocentre. Find the lowest-priority H and read the other three.'],
+  ['mesotart','Tartaric acid (meso)','O=C(O)[C@@H](O)[C@H](O)C(=O)O','Two stereocentres but achiral: rotate it to find the internal mirror plane.','tartchiral'],
+  ['tartchiral','Tartaric acid (chiral)','O=C(O)[C@H](O)[C@H](O)C(=O)O','Two stereocentres, no mirror plane, so this one is chiral.','mesotart'],
+  ['cis2butene','cis-But-2-ene','C/C=C\\C','Both methyls on the same side of the C=C. No rotation around the double bond.','trans2butene'],
+  ['trans2butene','trans-But-2-ene','C/C=C/C','Methyls on opposite sides. More stable than cis (less steric strain).','cis2butene']]],
+ ['Conformations',[
+  ['ethane','Ethane','CC','Use New conformer and rotate down the C–C bond to see staggered vs eclipsed.'],
+  ['butane','Butane','CCCC','Look down C2–C3: anti is lowest energy, gauche has methyl–methyl strain.'],
+  ['cyclohexane','Cyclohexane','C1CCCCC1','The chair. Each carbon has one axial (up/down) and one equatorial (outward) H.'],
+  ['mecyclohex','Methylcyclohexane','CC1CCCCC1','Methyl prefers equatorial to avoid 1,3-diaxial strain.'],
+  ['tbucyclohex','tert-Butylcyclohexane','CC(C)(C)C1CCCCC1','The bulky t-Bu group locks the ring with t-Bu equatorial.']]],
+ ['SN1 / SN2 / E1 / E2 substrates',[
+  ['mebr','Bromomethane','CBr','Methyl: fastest SN2, no carbocation possible.'],
+  ['bromobutane1','1-Bromobutane','CCCCBr','1° halide: SN2 with a good nucleophile, E2 only with a bulky base.'],
+  ['tbubr','2-Bromo-2-methylpropane','CC(C)(C)Br','3° halide: crowded backside, so no SN2. SN1/E1, or E2 with strong base.'],
+  ['allylbr','Allyl bromide','C=CCBr','Allylic: the cation is resonance-stabilized, so SN1 and SN2 are both fast.'],
+  ['benzylbr','Benzyl bromide','BrCc1ccccc1','Benzylic: the ring stabilizes both the SN1 cation and the SN2 transition state.']]],
+ ['Bases and nucleophiles',[
+  ['tbuo','tert-Butoxide','CC(C)(C)[O-]','Strong, bulky base: E2 with the Hofmann (less substituted) alkene.'],
+  ['eto','Ethoxide','CC[O-]','Strong, small base: SN2 on 1°, E2 (Zaitsev) on 2°/3°.'],
+  ['lda','LDA anion','CC(C)[N-]C(C)C','Very strong, very hindered base. Deprotonates without attacking carbon.'],
+  ['dbu','DBU','C1CCC2=NCCCN2CC1','Non-nucleophilic amidine base used for eliminations.']]],
+ ['Alcohols and carbonyls',[
+  ['ethanol','Ethanol','CCO','1° alcohol: PCC gives the aldehyde, Jones goes to the acid.'],
+  ['cyclohexanol','Cyclohexanol','OC1CCCCC1','2° alcohol: oxidizes to cyclohexanone.'],
+  ['tbuoh','tert-Butanol','CC(C)(C)O','3° alcohol: no H on the carbinol carbon, so it doesn’t oxidize.'],
+  ['acetaldehyde','Acetaldehyde','CC=O','Flat sp² carbonyl: a nucleophile can attack either face.'],
+  ['acetone','Acetone','CC(C)=O','Ketone. Also a polar aprotic solvent that favours SN2.'],
+  ['aceticacid','Acetic acid','CC(=O)O','pKa about 4.8. The conjugate base is resonance-stabilized.']]],
+ ['Acids, bases and aromatics',[
+  ['phenol','Phenol','Oc1ccccc1','pKa about 10. The ring delocalizes the phenoxide charge.','phenoxide'],
+  ['phenoxide','Phenoxide','[O-]c1ccccc1','Conjugate base of phenol.','phenol'],
+  ['acetate','Acetate','CC(=O)[O-]','Charge shared over two oxygens.'],
+  ['benzene','Benzene','c1ccccc1','Flat, aromatic, all bonds equal.'],
+  ['toluene','Toluene','Cc1ccccc1','Benzylic CH₃ next to the ring.']]]
+];
+const ALL={};MOLS.forEach(([g,items])=>items.forEach(m=>ALL[m[0]]={id:m[0],name:m[1],smi:m[2],note:m[3],pair:m[4]||null,group:g}));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+/* list */
+function renderList(){const q=$('find').value.trim().toLowerCase();
+ const rxHits=Object.values(RX).filter(r=>!q||(r.name+' mechanism reaction '+r.note).toLowerCase().includes(q));
+ $('list').innerHTML=(rxHits.length?'<h2>Reactions (animated)</h2>'+rxHits.map(r=>`<button class="mol" type="button" data-rx="${r.id}" aria-current="${r.id===R.id?'true':'false'}">${esc(r.name)}</button>`).join(''):'')+MOLS.map(([g,items])=>{const hits=items.filter(m=>!q||(m[1]+' '+g+' '+m[3]).toLowerCase().includes(q));
+  return hits.length?`<h2>${esc(g)}</h2>`+hits.map(m=>`<button class="mol" type="button" data-id="${m[0]}" aria-current="${!R.id&&m[0]===S.cur?'true':'false'}">${esc(m[1])}</button>`).join(''):''}).join('')||'<p class="err">No matches.</p>';
+ $('cmpSel').innerHTML=Object.values(ALL).map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}
+const S={cur:lsGet('mol-cur','butan2olA'),style:lsGet('mol-style','ball'),h:true,lbl:true,spin:false,cmp:false,cmpId:null,seed:1};
+
+/* engine */
+let OCL=null,V1=null,V2=null;const cache={};
+function bg(){return getComputedStyle(document.body).getPropertyValue('--card').trim()||'#f6f6f6'}
+function makeViewer(el){return $3Dmol.createViewer(el,{backgroundColor:'white',backgroundAlpha:0,antialias:true})}
+function build(smi,seed){const key=smi+'|'+seed;if(cache[key])return cache[key];
+ const mol=OCL.Molecule.fromSmiles(smi);mol.addImplicitHydrogens();
+ const gen=new OCL.ConformerGenerator(seed);const conf=gen.getOneConformerAsMolecule(mol);
+ if(!conf)throw new Error('Couldn’t build a 3D shape for that structure.');
+ try{const ff=new OCL.ForceFieldMMFF94(conf,OCL.ForceFieldMMFF94.MMFF94SPLUS,{});ff.minimise({maxIts:3000})}catch(e){}
+ const cip=[];try{conf.ensureHelperArrays(OCL.Molecule.cHelperCIP);for(let a=0;a<conf.getAllAtoms();a++){const p=conf.getAtomCIPParity(a);if(p===1||p===2)cip.push({a,t:p===1?'R':'S'})}}catch(e){}
+ const out={mb:conf.toMolfile(),cip,formula:''};
+ try{out.formula=mol.getMolecularFormula().formula}catch(e){}
+ cache[key]=out;return out}
+function styleOf(){if(S.style==='stick')return{stick:{radius:.16}};if(S.style==='space')return{sphere:{scale:1}};return{stick:{radius:.14},sphere:{scale:.27}}}
+function draw(v,data,capEl,label){v.removeAllModels();v.removeAllLabels();const m=v.addModel(data.mb,'sdf');
+ v.setStyle({},styleOf());if(!S.h)v.setStyle({elem:'H'},{});
+ if(S.lbl){const atoms=m.selectedAtoms({});data.cip.forEach(c=>{const at=atoms[c.a];if(at)v.addLabel(c.t,{position:{x:at.x,y:at.y,z:at.z},backgroundColor:'#d6001c',fontColor:'white',fontSize:15,borderRadius:6,inFront:true,showBackground:true})})}
+ v.zoomTo();v.spin(S.spin?'y':false);v.render();capEl.textContent=label}
+function tagsFor(m,d){const t=[];if(d.formula)t.push(`<span class="tag mute">${esc(d.formula)}</span>`);
+ if(d.cip.length)t.push(`<span class="tag">${d.cip.map(c=>c.t).join(', ')}</span>`);else t.push('<span class="tag mute">no stereocentres</span>');
+ if(m.group)t.push(`<span class="tag mute">${esc(m.group)}</span>`);return t.join('')}
+function show(){const m=S.custom||ALL[S.cur];if(!m||!OCL)return;
+ $('name').textContent=m.name;$('note').textContent=m.note||'';
+ try{const d=build(m.smi,S.seed);$('busy1').textContent='';draw(V1,d,$('cap1'),m.name);$('tags').innerHTML=tagsFor(m,d)}
+ catch(e){$('busy1').textContent=e.message||'Couldn’t build that molecule.';V1.removeAllModels();V1.render();$('tags').innerHTML=''}
+ if(S.cmp){const m2=ALL[S.cmpId]||ALL[m.pair]||ALL.butan2olB;$('cmpSel').value=m2.id;
+  try{const d2=build(m2.smi,1);$('busy2').textContent='';draw(V2,d2,$('cap2'),m2.name+(d2.cip.length?' · '+d2.cip.map(c=>c.t).join(', '):''))}catch(e){$('busy2').textContent=e.message}}
+ renderList()}
+
+/* ---------- animated mechanisms ---------- */
+const V={add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]},lerp:(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const seg=(t,a,b)=>sm((t-a)/(b-a));
+function tdirs(axis,ref){let u=V.sub(ref,V.mul(axis,V.dot(ref,axis)));if(Math.hypot(...u)<1e-3)u=[0,0,1];u=V.norm(u);const w=V.cross(axis,u);const c=0.3338,s=0.9426;
+ return[0,120,240].map(g=>{const r=g*Math.PI/180;return V.norm(V.add(V.mul(axis,c),V.add(V.mul(u,s*Math.cos(r)),V.mul(w,s*Math.sin(r)))))})}
+function grow(A,type,origin,dir,ref){const len={H:1.09,Me:1.53,Et:1.53}[type];const p=V.add(origin,V.mul(dir,len));
+ if(type==='H'){A.push(['H',p]);return}
+ A.push(['C',p]);const ds=tdirs(dir,ref);
+ if(type==='Me')ds.forEach(d=>A.push(['H',V.add(p,V.mul(d,1.09))]));
+ if(type==='Et'){grow(A,'Me',p,ds[0],V.mul(dir,-1));A.push(['H',V.add(p,V.mul(ds[1],1.09))]);A.push(['H',V.add(p,V.mul(ds[2],1.09))])}}
+function umbrella(A,groups,sx,ref){const r=Math.sqrt(1-sx*sx);groups.forEach((g,k)=>{const a=k*2*Math.PI/3;grow(A,g,[0,0,0],V.norm([sx,r*Math.cos(a),r*Math.sin(a)]),ref||[0,-Math.sin(a),Math.cos(a)])})}
+const piece=(t,pts)=>{for(let i=1;i<pts.length;i++){const[t0,v0]=pts[i-1],[t1,v1]=pts[i];if(t<=t1){const k=sm((t-t0)/(t1-t0||1));return Array.isArray(v0)?V.lerp(v0,v1,k):v0+(v1-v0)*k}}return pts[pts.length-1][1]};
+function water(A,O,dirs){A.push(['O',O]);dirs.forEach(d=>A.push(['H',V.add(O,V.mul(V.norm(d),0.96))]))}
+
+const RX={
+ sn2:{name:'SN2: hydroxide + 2-bromobutane',group:'Reactions (animated)',note:'One concerted step. Watch the three groups on carbon flip like an umbrella in the wind: that is inversion of configuration.',
+  frame(t){const A=[['C',[0,0,0]]];umbrella(A,['H','Me','Et'],piece(t,[[0,-0.334],[0.5,0],[1,0.334]]));
+   const br=piece(t,[[0,1.94],[0.5,2.35],[0.68,3.5],[1,4.6]]);A.push(['Br',[br,0,0]]);
+   const ox=piece(t,[[0,-3.6],[0.5,-2.0],[1,-1.43]]);water(A,[ox,0,0],[[-0.33,0.94,0]]);
+   const iO=A.length-2,iBr=A.length-3;
+   const L=t<0.38?[[iO,'−']]:t<0.62?[[iO,'δ−'],[iBr,'δ−']]:[[iBr,'−']];
+   const step=t<0.38?'<b>1.</b> Hydroxide approaches from the back, 180° from the C–Br bond (backside attack).':t<0.62?'<b>2.</b> Transition state: C–O forming and C–Br breaking at the same time. The three groups are flat.':'<b>3.</b> Br⁻ leaves. The groups flipped to the other side: <b>inversion</b> (wedge becomes dash).';
+   return{A,L,step}}},
+ sn1:{name:'SN1: 2-bromobutane in water',group:'Reactions (animated)',note:'Two steps. The slow step makes a flat carbocation, so water can attack either face: that is why SN1 gives a racemic mix. Use "Attack the other face" to see the other enantiomer.',faces:true,
+  frame(t,f){const A=[['C',[0,0,0]]];
+   const sx=t<0.5?piece(t,[[0,-0.334],[0.42,0]]):piece(t,[[0.55,0],[0.78,-0.334*f]]);umbrella(A,['H','Me','Et'],sx);
+   A.push(['Br',piece(t,[[0,[1.94,0,0]],[0.42,[3.6,1.2,0]],[1,[4.6,2.8,0]]])]);
+   const O=piece(t,[[0,[3.6*f,-2.6,0]],[0.55,[3.4*f,-1.2,0]],[0.85,[1.47*f,0,0]],[1,[1.47*f,0,0]]]);water(A,O,[[0.6*f,0.75,0.3],[0.6*f,-0.55,-0.6]]);
+   const iC=0,iO=A.length-3,iBr=A.length-4;
+   const L=t<0.2?[]:t<0.42?[[iBr,'δ−'],[iC,'δ+']]:t<0.8?[[iC,'+'],[iBr,'−']]:[[iO,'+'],[iBr,'−']];
+   const step=t<0.42?'<b>1. Slow step.</b> The C–Br bond breaks on its own. No nucleophile needed yet.':t<0.58?'<b>2.</b> Carbocation: sp² and flat, with an empty p orbital open on <b>both</b> faces.':t<0.85?'<b>3. Fast step.</b> Water attacks one face. Either face is equally likely, so the product is <b>racemic</b>.':'<b>4.</b> Protonated alcohol. A second water removes H⁺ to give butan-2-ol.';
+   return{A,L,step}}},
+ e2:{name:'E2: hydroxide + bromoethane',group:'Reactions (animated)',note:'One concerted step. The base can only take the β-H that is anti-periplanar (180°) to the leaving group. Rotate the model to see the H and Br on opposite sides.',
+  frame(t){const k=sm(t);
+   const S={C1:[0,0,0],C2:[1.53,0,0],Br:[-0.648,1.829,0],a1:[-0.364,-0.513,-0.889],a2:[-0.364,-0.513,0.889],Hb:[1.894,-1.028,0],b1:[1.894,0.513,-0.889],b2:[1.894,0.513,0.889],O:[2.55,-3.45,0]};
+   const E={C1:[0.095,0,0],C2:[1.435,0,0],Br:[-0.7,4.2,0],a1:[-0.445,0,-0.935],a2:[-0.445,0,0.935],Hb:[1.75,-2.2,0],b1:[1.975,0,-0.935],b2:[1.975,0,0.935],O:[2.2,-3.05,0]};
+   const P=n=>V.lerp(S[n],E[n],k);const A=[['C',P('C1')],['C',P('C2')],['Br',P('Br')],['H',P('a1')],['H',P('a2')],['H',P('Hb')],['H',P('b1')],['H',P('b2')]];
+   water(A,P('O'),[[0.42,-0.86,0]]);
+   const L=t<0.35?[[8,'−']]:t<0.65?[[8,'δ−'],[2,'δ−']]:[[2,'−']];
+   const step=t<0.35?'<b>1.</b> The base lines up with the β-H that is <b>anti-periplanar</b> (180°) to Br.':t<0.65?'<b>2.</b> Everything happens at once: O–H forms, C–H breaks, C=C forms, C–Br breaks.':'<b>3.</b> Ethene + water + Br⁻. The two carbons are now flat (sp²).';
+   return{A,L,step}}},
+ e1:{name:'E1: tert-butyl bromide in water',group:'Reactions (animated)',note:'Two steps, sharing its slow step with SN1. After the carbocation forms, water takes a β-H lined up with the empty p orbital and the alkene forms.',
+  frame(t){const A=[['C',[0,0,0]]];const sx=piece(t,[[0,-0.334],[0.42,0],[1,0]]);umbrella(A,['Me','Me','Me'],sx,[1,0,0]);
+   A.push(['Br',piece(t,[[0,[1.94,0,0]],[0.42,[3.6,-1.4,0]],[1,[4.6,-3.0,0]]])]);
+   const k=seg(t,0.55,0.9);const d0=V.norm([sx,1*Math.sqrt(1-sx*sx),0]);
+   const Cm=V.mul(d0,1.53-0.19*k);A[1][1]=Cm;
+   const h1p=V.add(Cm,V.mul([0,0.5,-0.866],1.08)),h2p=V.add(Cm,V.mul([0,0.5,0.866],1.08));
+   A[3][1]=V.lerp(A[3][1],h1p,k);A[4][1]=V.lerp(A[4][1],h2p,k);
+   const Ostart=V.add(Cm,[3.6,1.6,0]),Oend=V.add(Cm,[2.75,1.15,0]);const O=V.lerp(Ostart,Oend,seg(t,0.45,0.75));
+   const H0end=V.add(Oend,V.mul(V.norm([-0.9,-0.4,0]),0.98));A[2][1]=V.lerp(A[2][1],H0end,k);
+   water(A,O,[[0.6,0.75,0],[0.55,-0.2,0.8]]);
+   const iO=A.length-3,iBr=13;
+   const L=t<0.2?[]:t<0.42?[[iBr,'δ−'],[0,'δ+']]:t<0.85?[[0,'+'],[iBr,'−']]:[[iO,'+'],[iBr,'−']];
+   const step=t<0.42?'<b>1. Slow step.</b> C–Br breaks on its own, same as SN1.':t<0.58?'<b>2.</b> Flat tertiary carbocation. One C–H on a neighbouring carbon lines up with the empty p orbital.':t<0.9?'<b>3.</b> Water pulls off that β-H. Its electrons swing in to form the C=C.':'<b>4.</b> 2-Methylpropene (the Zaitsev alkene) + H₃O⁺ + Br⁻.';
+   return{A,L,step}}}
+};
+Object.values(RX).forEach((r,i)=>r.id=Object.keys(RX)[i]);
+const NF=60;
+const R={id:null,face:1,frames:[],i:0,playing:false,speed:1,raf:0,last:0};
+function rxBuild(){const r=RX[R.id];R.frames=[];for(let i=0;i<NF;i++)R.frames.push(r.frame(i/(NF-1),R.face));
+ const xyz=R.frames.map(f=>f.A.length+'\nf\n'+f.A.map(([e,p])=>`${e} ${p[0].toFixed(4)} ${p[1].toFixed(4)} ${p[2].toFixed(4)}`).join('\n')).join('\n');
+ V1.removeAllModels();V1.removeAllLabels();V1.addModelsAsFrames(xyz,'xyz');rxStyle();V1.zoomTo();rxGo(R.i,true)}
+function rxStyle(){V1.setStyle({},styleOf());if(!S.h)V1.setStyle({elem:'H'},{})}
+function rxGo(i,force){i=Math.max(0,Math.min(NF-1,i));if(i===R.i&&!force)return;R.i=i;$('scrub').value=i;const f=R.frames[i];
+ const done=()=>{V1.removeAllLabels();f.L.forEach(([ai,txt])=>{const p=f.A[ai]&&f.A[ai][1];if(p)V1.addLabel(txt,{position:{x:p[0],y:p[1],z:p[2]},backgroundColor:'#d6001c',fontColor:'white',fontSize:15,borderRadius:6,inFront:true})});V1.render()};
+ const pr=V1.setFrame(i);pr&&pr.then?pr.then(done):done();$('step').innerHTML=f.step}
+function rxTick(ts){if(!R.playing)return;if(!R.last)R.last=ts;if(ts-R.last>70/R.speed){R.last=ts;if(R.i>=NF-1){rxPlay(false);return}rxGo(R.i+1)}R.raf=requestAnimationFrame(rxTick)}
+function rxPlay(on){R.playing=on;$('playBtn').textContent=on?'Pause':(R.i>=NF-1?'Replay':'Play');$('playBtn').setAttribute('aria-pressed',String(on));cancelAnimationFrame(R.raf);R.last=0;if(on){if(R.i>=NF-1)rxGo(0);R.raf=requestAnimationFrame(rxTick)}}
+function showRx(){const r=RX[R.id];S.cmp=false;$('cmpBtn').setAttribute('aria-pressed','false');$('v2').hidden=true;$('stage').classList.remove('two');
+ $('name').textContent=r.name;$('note').textContent=r.note;$('tags').innerHTML='<span class="tag">Mechanism</span><span class="tag mute">drag to rotate while it plays</span>';
+ $('step').hidden=false;$('rxCtl').hidden=false;['lblBtn','confBtn','cmpBtn','cmpSel'].forEach(id=>$(id).hidden=true);$('faceBtn').hidden=!r.faces;
+ $('cap1').textContent=r.faces?(R.face>0?'Attack from the right face':'Attack from the left face'):'';$('busy1').textContent='';
+ V1.spin(false);rxPlay(false);R.i=0;rxBuild();renderList()}
+function leaveRx(){R.id=null;rxPlay(false);$('step').hidden=true;$('rxCtl').hidden=true;['lblBtn','confBtn','cmpBtn'].forEach(id=>$(id).hidden=false)}
+$('playBtn').addEventListener('click',()=>rxPlay(!R.playing));
+$('scrub').addEventListener('input',()=>{rxPlay(false);rxGo(+$('scrub').value)});
+$('rxCtl').querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;R.speed=+b.dataset.sp;$('rxCtl').querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$('faceBtn').addEventListener('click',()=>{R.face=-R.face;const i=R.i;showRx();rxGo(i,true)});
+
+/* controls */
+$('list').addEventListener('click',e=>{const b=e.target.closest('.mol');if(!b)return;if(b.dataset.rx){if(!OCL&&!V1)return;R.id=b.dataset.rx;R.face=1;showRx();if(matchMedia('(max-width:760px)').matches)$('v1').scrollIntoView({behavior:'smooth'});return}leaveRx();S.cur=b.dataset.id;S.custom=null;S.seed=1;S.cmpId=null;lsSet('mol-cur',S.cur);show();if(matchMedia('(max-width:760px)').matches)$('v1').scrollIntoView({behavior:'smooth'})});
+$('find').addEventListener('input',renderList);
+$('styleSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.style=b.dataset.style;lsSet('mol-style',S.style);if(R.id){document.querySelectorAll('#styleSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rxStyle();rxGo(R.i,true);return}document.querySelectorAll('#styleSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show()});
+const tog=(id,k)=>$(id).addEventListener('click',()=>{S[k]=!S[k];$(id).setAttribute('aria-pressed',String(S[k]));if(k==='spin'){V1&&V1.spin(S.spin?'y':false);V2&&V2.spin(S.spin?'y':false)}else if(R.id){rxStyle();rxGo(R.i,true)}else show()});
+tog('hBtn','h');tog('lblBtn','lbl');tog('spinBtn','spin');
+$('confBtn').addEventListener('click',()=>{S.seed=S.seed%7+1;show()});
+$('resetBtn').addEventListener('click',()=>{V1&&(V1.zoomTo(),V1.render());if(R.id)return;S.cmp&&V2&&(V2.zoomTo(),V2.render())});
+$('cmpBtn').addEventListener('click',()=>{S.cmp=!S.cmp;$('cmpBtn').setAttribute('aria-pressed',String(S.cmp));$('v2').hidden=!S.cmp;$('cmpSel').hidden=!S.cmp;$('stage').classList.toggle('two',S.cmp);
+ if(S.cmp&&!V2)V2=makeViewer($('v2'));setTimeout(()=>{V1.resize();V2&&V2.resize();show()},30)});
+$('cmpSel').addEventListener('change',()=>{S.cmpId=$('cmpSel').value;show()});
+$('go').addEventListener('click',buildOwn);$('smi').addEventListener('keydown',e=>{if(e.key==='Enter')buildOwn()});
+function buildOwn(){const v=$('smi').value.trim();$('smiErr').textContent='';if(!v)return;if(!OCL){$('smiErr').textContent='Still loading.';return}
+ try{OCL.Molecule.fromSmiles(v)}catch(e){$('smiErr').textContent='That SMILES string couldn’t be read.';return}
+ leaveRx();S.custom={name:'Your molecule',smi:v,note:'Built from: '+v,group:''};S.cur=null;S.seed=1;show()}
+document.querySelectorAll('#styleSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.style===S.style)));
+new ResizeObserver(()=>{V1&&V1.resize();V2&&V2.resize()}).observe($('stage'));
+renderList();
+
+/* boot */
+(async()=>{try{
+ if(!window.$3Dmol)throw new Error('3D viewer didn’t load. Check your connection and reload.');
+ V1=makeViewer($('v1'));$('busy1').textContent='Loading chemistry engine…';
+ OCL=await import('https://cdn.jsdelivr.net/npm/openchemlib@9.18.0/dist/openchemlib.js');
+ if(!ALL[S.cur])S.cur='butan2olA';show()}
+ catch(e){$('busy1').textContent=(e&&e.message)||'Couldn’t load the 3D engine. Reload to try again.';$('name').textContent='3D Molecules'}})();
+</script>
+</body>
+</html>

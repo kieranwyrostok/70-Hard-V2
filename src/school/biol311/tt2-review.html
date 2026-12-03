@@ -1,0 +1,290 @@
+<!doctype html><html><head><script>window.__ls=(function(){var P="p:b311rev:",s=null;try{s=window["local"+"Storage"]}catch(e){}function ks(){var a=[];try{for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(P)===0)a.push(k.slice(P.length))}}catch(e){}return a}return{getItem:function(k){try{return s.getItem(P+k)}catch(e){return null}},setItem:function(k,v){if(!s)throw new Error("storage unavailable");s.setItem(P+k,String(v))},removeItem:function(k){try{s.removeItem(P+k)}catch(e){}},clear:function(){ks().forEach(function(k){try{s.removeItem(P+k)}catch(e){}})},key:function(i){return ks()[i]||null},get length(){return ks().length}}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet"><style id="ucalgary-theme">:root{--bg:#ffffff;--surface:#f6f6f6;--fg:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-soft:#fde8ea;--ans:#5a4300;--ans-soft:#fff4c2;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root[data-theme=light],:root[data-theme="light"]{--bg:#ffffff;--surface:#f6f6f6;--fg:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-soft:#fde8ea;--ans:#5a4300;--ans-soft:#fff4c2;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root:not([data-theme="light"]){--bg:#0f0f10;--surface:#19191b;--fg:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2c;--accent:#ff4d5e;--accent-soft:#3a1418;--ans:#ffe27a;--ans-soft:#3a3000;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root[data-theme=dark],:root[data-theme="dark"]{--bg:#0f0f10;--surface:#19191b;--fg:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2c;--accent:#ff4d5e;--accent-soft:#3a1418;--ans:#ffe27a;--ans-soft:#3a3000;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#ffffff;--surface:#f6f6f6;--fg:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-soft:#fde8ea;--ans:#5a4300;--ans-soft:#fff4c2;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}}h1,h2,h3{font-stretch:112%}</style></head><body><div id="__school_bar" style="position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:#d6001c;border-bottom:3px solid #ffcd00;font:600 15px/1 system-ui,sans-serif"><a href="../index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px">&#8592; School dashboard</a></div>
+<title>BIOL 311 Test 2 Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: single reading column, topic bands, each concept = recap then "try it" with hidden answers */
+:root{
+  --bg:#f3f6f6; --surface:#ffffff; --fg:#17262a; --muted:#56696d; --line:#d5dfe0;
+  --accent:#0f7c7a; --accent-soft:#dff0ef; --ans:#9a5b00; --ans-soft:#fbf1df;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1719; --surface:#162226; --fg:#e3ecec; --muted:#93a8ab; --line:#2a3b3f;
+  --accent:#4cc3be; --accent-soft:#16383a; --ans:#f0b866; --ans-soft:#33281a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1719; --surface:#162226; --fg:#e3ecec; --muted:#93a8ab; --line:#2a3b3f;
+  --accent:#4cc3be; --accent-soft:#16383a; --ans:#f0b866; --ans-soft:#33281a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:2.3rem;font-weight:800}
+h2{font-size:1.7rem;font-weight:800;color:var(--accent)}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:.8rem;padding:3px 10px;border:1px solid var(--line);border-radius:99px;background:var(--surface)}
+.callout{background:var(--accent-soft);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.topic{display:flex;flex-direction:column;gap:22px;border-top:2px solid var(--fg);padding-top:20px}
+.concept{display:flex;flex-direction:column;gap:10px}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
+.try{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.try .eyebrow{color:var(--accent)}
+details{border-radius:8px}
+summary{cursor:pointer;font-weight:600;font-size:.95rem;color:var(--muted);width:max-content;max-width:100%}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+details.ans>summary{color:var(--ans)}
+details[open]{background:var(--ans-soft);padding:10px 14px}
+details[open]>summary{margin-bottom:6px}
+details.hint[open]{background:var(--accent-soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
+th{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+code,.m{font-family:var(--mono);font-size:.9em}
+.ratio{font-family:var(--mono);font-weight:600;color:var(--accent)}
+.note{font-size:.92rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">BIOL 311 · Principles of Genetics</span>
+  <h1>Test 2 review: Topics 4 and 5</h1>
+  <div class="meta"><span class="chip">Sat Oct 31 · 1:00–2:30 pm</span><span class="chip">17.5% of grade</span><span class="chip">Covers Topics 4–7</span></div>
+</header>
+
+<div class="callout">
+  <h3>Is Topic 1 on Test 2?</h3>
+  <p>Not directly. The schedule lists Test 2 as Topics 4–7 only. But Topic 4 is built on Topics 1–2: every epistasis ratio is a reshuffled 9:3:3:1, and the lethal-allele and dominance material reuses Topic 1 Punnett logic. Topic 5's recombination mapping reuses Topic 3's idea that distance tracks crossover frequency. You won't get a pedigree question, but you need those skills fluent.</p>
+  <p class="note">Topics 6 (DNA replication, PCR) and 7 (variation, sequencing) are also on the test and start tomorrow. Quizzes 4–5 close Oct 30.</p>
+</div>
+
+<p class="note">How to use this: read the recap, attempt each "Try it" on paper, open a hint only if stuck, then check the answer.</p>
+
+<!-- ================= TOPIC 4 ================= -->
+<section class="topic">
+  <span class="eyebrow">Topic 4 · Ch 5.1–5.3</span>
+  <h2>Gene interactions</h2>
+
+  <div class="concept">
+    <h3>Interactions within one gene</h3>
+    <ul>
+      <li><b>Recessive lethal:</b> yellow × yellow mice give 2/3 yellow : 1/3 brown, because the Y/Y quarter dies. Spot it when a 3:1 turns into 2:1, or a 1:2:1 loses a class.</li>
+      <li><b>Penetrance:</b> the % of individuals with the genotype who show the phenotype at all (osteogenesis imperfecta).</li>
+      <li><b>Expressivity:</b> how strongly the phenotype shows in those who have it (polydactyl cats with different toe counts).</li>
+      <li><b>Pleiotropy:</b> one gene affects several unrelated traits (Waardenburg syndrome).</li>
+      <li>Why the same mutation can look different: environment, genetic background (other genes), and subtle phenotypes being misclassified.</li>
+    </ul>
+    <div class="try">
+      <span class="eyebrow">Try it</span>
+      <p>A family has 10 people carrying a dominant mutation. 7 show symptoms; of those, some are mild and some severe. Which number describes penetrance, and which observation describes expressivity?</p>
+      <details class="ans"><summary>Show answer</summary><p>Penetrance is 7/10 = 70%. The mild-to-severe range among the 7 affected people is variable expressivity.</p></details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Ordering a biosynthetic pathway</h3>
+    <p>Beadle and Tatum's arginine auxotrophs in <i>Neurospora</i> mapped to three loci, each blocking one enzyme step (one gene, one enzyme). A mutant grows on any compound made <em>after</em> its block. So the more mutants a compound rescues, the later it sits in the pathway, and the end product rescues everyone.</p>
+    <div class="try">
+      <span class="eyebrow">Try it</span>
+      <p>Five mutants all need compound Z. Order the compounds and say where each mutant is blocked. (+ = growth)</p>
+      <div class="tbl"><table>
+        <tr><th>Mutant</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>Z</th></tr>
+        <tr><td>1</td><td>−</td><td>+</td><td>−</td><td>+</td><td>+</td></tr>
+        <tr><td>2</td><td>−</td><td>−</td><td>−</td><td>−</td><td>+</td></tr>
+        <tr><td>3</td><td>+</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+        <tr><td>4</td><td>−</td><td>+</td><td>−</td><td>−</td><td>+</td></tr>
+        <tr><td>5</td><td>+</td><td>+</td><td>−</td><td>+</td><td>+</td></tr>
+      </table></div>
+      <details class="hint"><summary>Hint</summary><p>Count the + signs in each column.</p></details>
+      <details class="ans"><summary>Show answer</summary>
+        <p>Rescue counts: R=1, P=2, S=3, Q=4, Z=5. Order: <b>R → P → S → Q → Z</b>.</p>
+        <p>Blocks: mutant 3 before R · mutant 5 between R and P · mutant 1 between P and S · mutant 4 between S and Q · mutant 2 between Q and Z.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Complementation tests</h3>
+    <p>Purpose: you have several recessive mutants with the same phenotype. Are they in the same gene or different genes? First confirm each is recessive and single-gene (× wild type gives F1 all WT, F2 3:1). Then cross mutants to each other.</p>
+    <ul>
+      <li><b>F1 wild type = complement</b> → different genes. Each parent supplies the working copy the other lacks (<span class="m">w1/w1⁺ ; w2⁺/w2</span>).</li>
+      <li><b>F1 mutant = fail to complement</b> → same gene. Neither parent has a working copy (<span class="m">w1a/w1b</span>).</li>
+    </ul>
+    <div class="try">
+      <span class="eyebrow">Try it</span>
+      <p>Four recessive white-flower mutants (WT = blue). F1 results: 1×2 white, 1×3 blue, 1×4 blue, 2×3 blue, 2×4 blue, 3×4 white. How many genes, and which mutants share one?</p>
+      <details class="ans"><summary>Show answer</summary><p>Two genes. Mutants 1 and 2 are in one gene; 3 and 4 are in another.</p></details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Double-mutant ratios (derive, don't memorize)</h3>
+    <p>Start every dihybrid as four classes, then decide which classes look alike:</p>
+    <div class="tbl"><table>
+      <tr><th>Class</th><th>A⁺/− ; B⁺/−</th><th>A⁺/− ; b/b</th><th>a/a ; B⁺/−</th><th>a/a ; b/b</th><th>Ratio</th></tr>
+      <tr><td>Fraction</td><td>9</td><td>3</td><td>3</td><td>1</td><td></td></tr>
+      <tr><td>No interaction</td><td>WT</td><td>b</td><td>a</td><td>a b</td><td class="ratio">9:3:3:1</td></tr>
+      <tr><td>Complementary (same pathway)</td><td>WT</td><td>mut</td><td>mut</td><td>mut</td><td class="ratio">9:7</td></tr>
+      <tr><td>Recessive epistasis (a/a hides b)</td><td>WT</td><td>b</td><td>a</td><td>a</td><td class="ratio">9:3:4</td></tr>
+      <tr><td>Synthetic (redundant genes)</td><td>WT</td><td>WT</td><td>WT</td><td>mut</td><td class="ratio">15:1</td></tr>
+    </table></div>
+    <p>Dominant epistasis and suppressors use a dominant allele, so group the "A/−" classes: dominant epistasis gives <span class="ratio">12:3:1</span> (all A/− look the same); a dominant suppressor gives <span class="ratio">13:3</span> (only m/m with no suppressor stays mutant: 3/16).</p>
+    <p><b>Which gene is epistatic?</b> The one whose mutant phenotype shows up in the double mutant. Bald (b/b) hides curly (c/c), so bald is epistatic to curly.</p>
+
+    <div class="try">
+      <span class="eyebrow">Try it · Labradors</span>
+      <p>B/− black, b/b brown; E/− deposits pigment, e/e yellow regardless of B. Cross two B/b E/e black dogs. Give the ratio and say which gene is epistatic.</p>
+      <details class="hint"><summary>Hint</summary><p>Write the four classes, then ask what colour each one actually is.</p></details>
+      <details class="ans"><summary>Show answer</summary><p>B/− E/− black (9), b/b E/− brown (3), B/− e/e and b/b e/e both yellow (3+1). <span class="ratio">9 black : 3 brown : 4 yellow</span>. E is epistatic to B (recessive epistasis: e/e masks B).</p></details>
+    </div>
+
+    <div class="try">
+      <span class="eyebrow">Try it · dominant epistasis</span>
+      <p>W/− plants are white no matter what. In W⁺/W⁺ plants, gene G sets the colour (g⁺/− one colour, g/g another). Cross two W/W⁺ ; g⁺/g plants.</p>
+      <details class="ans"><summary>Show answer</summary><p>W/− (any G) = 9+3 = 12 white; W⁺/W⁺ ; g⁺/− = 3; W⁺/W⁺ ; g/g = 1. <span class="ratio">12:3:1</span>. W is epistatic to G.</p></details>
+    </div>
+
+    <div class="try">
+      <span class="eyebrow">Try it · twist on the lecture problem</span>
+      <p>In lecture, H (hairless) and S (suppressor) were both homozygous lethal, giving 7 hairy : 2 hairless. Now suppose <b>only H</b> is homozygous lethal and S/S flies live normally. Cross H/H⁺ ; S/S⁺ × H/H⁺ ; S/S⁺. What is the hairy : hairless ratio among survivors?</p>
+      <details class="hint"><summary>Hint</summary><p>Handle each gene separately. Survivors at H: 2/3 H/H⁺, 1/3 H⁺/H⁺. At S, it's a normal 1:2:1. Only one combination is hairless.</p></details>
+      <details class="ans"><summary>Show answer</summary><p>Hairless needs H/H⁺ with no S: 2/3 × 1/4 = 1/6. Everyone else is hairy (5/6). <span class="ratio">5 hairy : 1 hairless</span>.</p></details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Topic 4 checklist (from your notes)</h3>
+    <ul>
+      <li>Explain Beadle and Tatum and the one gene / one enzyme idea.</li>
+      <li>Order compounds and mutant blocks from a growth table.</li>
+      <li>Say how and why you run a complementation test.</li>
+      <li>Derive any modified ratio from 9:3:3:1.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TOPIC 5 ================= -->
+<section class="topic">
+  <span class="eyebrow">Topic 5 · Ch 6.1–6.2, 6.4–6.5</span>
+  <h2>Bacterial and viral genetics</h2>
+
+  <div class="concept">
+    <h3>Bacterial genotypes and selective media</h3>
+    <ul>
+      <li><b>Nutrient genes:</b> his⁻ is an auxotroph; it grows only if histidine is added to minimal medium.</li>
+      <li><b>Carbon use:</b> lac⁻ can't use lactose; it grows if the sole sugar is glucose. The difference from his⁻: lac⁻ can't <i>use</i> something, his⁻ can't <i>make</i> something.</li>
+      <li><b>Antibiotics:</b> str<sup>s</sup> dies on streptomycin; str<sup>r</sup> grows with or without it.</li>
+    </ul>
+    <div class="try">
+      <span class="eyebrow">Try it · lecture question</span>
+      <p>Genotype <span class="m">arg⁻ his⁻ amp<sup>r</sup> str<sup>s</sup></span>. Which plates support growth? A) MM · B) MM+arg+amp+str · C) MM+arg+his+leu · D) MM+arg+his+amp+str · E) MM+arg+his+amp</p>
+      <details class="ans"><summary>Show answer</summary><p><b>C and E.</b> It needs both arg and his, and any plate with streptomycin kills it. Extra leu or amp does no harm.</p></details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Three ways bacteria swap DNA</h3>
+    <ul>
+      <li><b>Conjugation:</b> direct contact through a pilus; donor passes a plasmid or part of its chromosome.</li>
+      <li><b>Transformation:</b> uptake of free DNA from the environment.</li>
+      <li><b>Transduction:</b> a phage carries bacterial DNA from one cell to another.</li>
+    </ul>
+    <p>All are horizontal transfer: within one generation, no cell division needed.</p>
+  </div>
+
+  <div class="concept">
+    <h3>F⁺, Hfr and interrupted mating</h3>
+    <ul>
+      <li>The F plasmid lets a cell make pili (F⁺ = donor, F⁻ = recipient).</li>
+      <li>In an <b>Hfr</b> strain the F factor is integrated into the chromosome. Transfer starts at its origin and drags chromosome behind it.</li>
+      <li>Hfr × F⁻: recipients almost never become Hfr or F⁺, because that needs the whole chromosome to transfer. Transferred genes can recombine into the recipient.</li>
+      <li>Interrupting mating at timed intervals shows entry order; genes are mapped in <b>minutes</b>. Different Hfr strains have F inserted at different sites and orientations, so they give overlapping fragments of one circular map.</li>
+    </ul>
+    <div class="try">
+      <span class="eyebrow">Try it</span>
+      <p>Three Hfr strains from one F⁺ donate markers in this order. Draw the circular map, and say which strain's F factor points the opposite way.</p>
+      <div class="tbl"><table>
+        <tr><th>Strain</th><th colspan="4">Order of entry →</th></tr>
+        <tr><td>1</td><td>K</td><td>P</td><td>Y</td><td>Q</td></tr>
+        <tr><td>2</td><td>R</td><td>N</td><td>Q</td><td>Y</td></tr>
+        <tr><td>3</td><td>R</td><td>J</td><td>T</td><td>K</td></tr>
+      </table></div>
+      <details class="hint"><summary>Hint</summary><p>Find shared markers between strains and line up the overlaps. One sequence will need reading backwards.</p></details>
+      <details class="ans"><summary>Show answer</summary><p>Circle: <b>K – P – Y – Q – N – R – J – T</b> (back to K). Strain 2 reads it backwards (R → N → Q → Y), so its F factor is in the opposite orientation.</p></details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Mapping by recombination frequency</h3>
+    <p>The transferred piece (exogenote) is linear, so it needs an <b>even number of crossovers</b> to enter the circular chromosome (endogenote). Method: select for the <b>last</b> marker to enter (that guarantees the earlier ones were transferred too), then score how often the others came along. Rare classes need four crossovers and reveal gene order.</p>
+    <div class="try">
+      <span class="eyebrow">Try it</span>
+      <p>Hfr <span class="m">a⁺ b⁺ c⁺ str<sup>s</sup></span> × F⁻ <span class="m">a⁻ b⁻ c⁻ str<sup>r</sup></span>. Entry order is a, then b, then c.</p>
+      <p>(1) What medium selects c⁺ recombinants and kills the Hfr donors?</p>
+      <p>(2) Of 200 c⁺ recombinants: a⁺b⁺ 120 · a⁻b⁺ 40 · a⁻b⁻ 36 · a⁺b⁻ 4. Find the a–b and b–c distances.</p>
+      <details class="hint"><summary>Hint</summary><p>A crossover between two genes is any class where those two genes came from different parents.</p></details>
+      <details class="ans"><summary>Show answer</summary>
+        <p>(1) Minimal medium + a + b + streptomycin (no c).</p>
+        <p>(2) b–c: classes where b⁻ but c⁺ = 36 + 4 = 40/200 = <b>20 cM</b>. a–b: classes where a and b differ = 40 + 4 = 44/200 = <b>22 cM</b>. The a⁺b⁻ class (4) is rarest because it needs four crossovers, which confirms b is in the middle.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Mapping a phage genome</h3>
+    <p>Co-infect bacteria with two phage genotypes; recombinant phage show up as new plaque types. Plaque traits: <b>h⁺</b> narrow host range (cloudy), <b>h⁻</b> wide host range (clear); <b>r⁺</b> small plaques, <b>r⁻</b> large. RF = recombinant plaques ÷ total plaques.</p>
+    <div class="try">
+      <span class="eyebrow">Try it</span>
+      <p>Co-infection with h⁻r⁺ and h⁺r⁻ gives: h⁻r⁺ 420 · h⁺r⁻ 450 · h⁺r⁺ 65 · h⁻r⁻ 65. Which are recombinant, what do their plaques look like, and what is the RF?</p>
+      <details class="ans"><summary>Show answer</summary><p>Recombinants are h⁺r⁺ (cloudy, small) and h⁻r⁻ (clear, large). RF = 130/1000 = 13%, so 13 map units.</p></details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Transduction</h3>
+    <ul>
+      <li><b>Generalized:</b> a phage mistakenly packages a random piece of host DNA, so any gene can be transferred.</li>
+      <li><b>Specialized:</b> a temperate phage integrated at one site excises imprecisely and carries only the genes right next to that site (λ with gal or bio).</li>
+      <li><b>Cotransduction:</b> genes close enough to fit in one phage head transfer together. Select one marker, then score the others.</li>
+    </ul>
+    <p class="note">Your Part 2 notes are blank, so this section is filled from the textbook (Ch 6.4–6.5). Check it against the lecture recording.</p>
+    <div class="try">
+      <span class="eyebrow">Try it · fill the lecture prompt</span>
+      <p>"The larger the ______, the ______ the genes are." Fill it in for cotransduction, then contrast with recombination frequency.</p>
+      <details class="ans"><summary>Show answer</summary><p>The larger the <b>cotransduction frequency</b>, the <b>closer</b> the genes are. For recombination frequency it's the reverse: larger RF means farther apart.</p></details>
+    </div>
+    <div class="try">
+      <span class="eyebrow">Try it · three markers</span>
+      <p>Prototrophic donor, recipient pro⁻ met⁻ his⁻. Select his⁺ transductants: pro⁻met⁻ 60 · pro⁻met⁺ 25 · pro⁺met⁻ 1 · pro⁺met⁺ 14.</p>
+      <p>(1) Selection medium? (2) Cotransduction frequency of met and pro with his? (3) Which gene is in the middle? (4) Do all three fit in one phage head?</p>
+      <details class="hint"><summary>Hint</summary><p>The rarest class needs the most crossovers. Ask which gene must be "skipped" to make it.</p></details>
+      <details class="ans"><summary>Show answer</summary>
+        <p>(1) Minimal medium + pro + met (no his).</p>
+        <p>(2) met: (25+14)/100 = 39%. pro: (1+14)/100 = 15%.</p>
+        <p>(3) pro⁺met⁻ is rarest, so met is in the middle: <b>his – met – pro</b>.</p>
+        <p>(4) Yes. 14 transductants carried all three donor alleles.</p>
+      </details>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h3>Topic 5 checklist (Chapter 6 learning outcomes)</h3>
+    <ul>
+      <li>Describe the three mechanisms of DNA exchange.</li>
+      <li>Choose media to select a genotype (auxotrophy, carbon source, antibiotic).</li>
+      <li>Map with interrupted mating and with recombination frequency, from real data.</li>
+      <li>Map a phage genome by recombination.</li>
+      <li>Distinguish generalized and specialized transduction, and map with cotransduction.</li>
+    </ul>
+    <p class="note">Your notes also point to textbook Ch 6 Solved Problems 2–4 for extra practice.</p>
+  </div>
+</section>
+</div>
+
+</body></html>
