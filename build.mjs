@@ -18,6 +18,7 @@ const Babel = require('./tools/babel.min.cjs');
 fs.rmSync(OUT, { recursive: true, force: true });
 const copyDir = (from, to) => { fs.mkdirSync(to, { recursive: true }); for (const e of fs.readdirSync(from, { withFileTypes: true })) { if (e.name === '.DS_Store') continue; const a = path.join(from, e.name), b = path.join(to, e.name); if (e.isDirectory()) copyDir(a, b); else fs.copyFileSync(a, b); } };
 copyDir(path.join(SRC, 'static'), OUT);
+copyDir(path.join(SRC, 'school'), path.join(OUT, 'school'));   // the separate School study app at /school/ (own worker, see step 4)
 
 // 1. Train / Fuel / Coach screens (JSX → plain JS, so the phone never runs Babel)
 const ORDER = ['ui.jsx', 'library.jsx', 'train.jsx', 'injuries.jsx', 'peptides.jsx', 'fuel.jsx', 'coach.jsx'];   // later files use earlier ones
@@ -66,7 +67,8 @@ fs.writeFileSync(path.join(OUT, 'screens-light.js'), glassify(toLight(screensRaw
 
 // 3. Service worker: caches every file for offline use; the cache name changes whenever any file changes
 const files = [];
-const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else files.push(path.relative(OUT, f).split(path.sep).join('/')); });
+const SCHOOL = path.join(OUT, 'school');   // left out here: it has its own worker (step 4)
+const walk = (d, base = OUT, list = files) => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const f = path.join(d, e.name); if (e.isDirectory()) { if (f !== SCHOOL) walk(f, base, list); } else list.push(path.relative(base, f).split(path.sep).join('/')); });
 walk(OUT);
 files.sort();
 const h = crypto.createHash('sha256'); files.forEach(f => h.update(fs.readFileSync(path.join(OUT, f))));
@@ -74,3 +76,12 @@ const ver = h.digest('hex').slice(0, 10);
 const sw = fs.readFileSync(path.join(ROOT, 'tools', 'sw.template.js'), 'utf8').replace('__CACHE__', 'seventy-hard-' + ver).replace('__FILES__', JSON.stringify(['./'].concat(files), null, 2));
 fs.writeFileSync(path.join(OUT, 'sw.js'), sw);
 console.log(`✓ built public/ · ${LABEL ? LABEL + ' copy · ' : ''}version ${version} · ${files.length + 1} files · cache ${ver}`);
+
+// 4. School app worker (public/school/sw.js): its own cache, so 70 Hard never downloads the ~50 MB of study figures.
+//    CORE = pages + scripts (cached on install); ALL = everything incl. images (the "Save everything for offline" button).
+const all = []; walk(SCHOOL, SCHOOL, all); all.sort();
+const core = ['./'].concat(all.filter(f => !/\.(png|jpe?g|gif|webp|svg)$/i.test(f) || /^icon-/.test(f)));
+const sh = crypto.createHash('sha256'); all.forEach(f => sh.update(fs.readFileSync(path.join(SCHOOL, f))));
+fs.writeFileSync(path.join(SCHOOL, 'sw.js'), fs.readFileSync(path.join(ROOT, 'tools', 'school-sw.template.js'), 'utf8')
+  .replace('__CACHE__', 'school-' + sh.digest('hex').slice(0, 10)).replace('__CORE__', JSON.stringify(core)).replace('__ALL__', JSON.stringify(['./'].concat(all))));
+console.log(`✓ school app · ${core.length} files cached on install · ${all.length + 1} with "save everything"`);

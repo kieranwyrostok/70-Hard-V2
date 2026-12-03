@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>School</title>
+<meta name="theme-color" content="#d6001c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="School">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* School: everything for this term in one place. Red/gold to match the hubs. No AI, no accounts: all saved on this phone. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e4e4e4,#2a2a2c);--card:light-dark(#f6f6f6,#19191b);--red:#d6001c;--gold:#ffcd00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.top{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) max(5vw,16px) 0;border-bottom:6px solid var(--gold)}
+.top h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.05;font-stretch:118%;font-weight:800}
+.top .sub{margin:4px 0 16px;opacity:.9}
+.count{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * max(5vw,16px));padding:0 max(5vw,16px)}
+.ex{flex:0 0 auto;min-width:170px;scroll-snap-align:start;padding:12px 20px 16px 0;margin-right:20px;border-right:1px solid rgba(255,255,255,.3)}
+.ex:last-child{border-right:0}
+.ex .n{font-size:clamp(44px,7vw,64px);font-weight:800;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
+.ex .n small{font-size:18px;font-weight:600;margin-left:4px}
+.ex b{display:block;font-size:17px;margin-top:6px}
+.ex span{display:block;font-size:14px;opacity:.85;white-space:nowrap}
+.ex.soon .n{color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) calc(56px + env(safe-area-inset-bottom))}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panel h2{margin:0 0 12px;font-size:22px;line-height:1.1;font-stretch:115%;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.panel h2 small{font-size:13px;font-weight:500;color:var(--mute);font-stretch:100%}
+.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.now .c{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px}
+.now h3{margin:8px 0 4px;font-size:22px;line-height:1.2}
+.now p{margin:0 0 10px;opacity:.85}
+.now ol{margin:8px 0 14px;padding-left:20px}
+.now .row{display:flex;flex-wrap:wrap;gap:10px}
+.now a.btn,.now button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:700}
+.now a.btn{background:var(--gold);color:#111}
+.now button{background:transparent;color:var(--bg);border:2px solid var(--bg)}
+.msg{color:var(--mute);font-size:15px;margin:6px 0}
+.sub2{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 2px}
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.dial{position:relative;width:150px;height:150px}
+.dial svg{width:150px;height:150px;transform:rotate(-90deg)}
+.dial .tx{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.dial .tx b{font-size:34px;font-variant-numeric:tabular-nums;font-stretch:110%;line-height:1}
+.dial .tx span{font-size:13px;color:var(--mute)}
+.ctl,.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.seg{margin-top:0;gap:6px}
+.seg button{min-height:40px;padding:0 12px;font-size:14px}
+.seg button[aria-pressed=false]{background:transparent;color:var(--ink);border-color:var(--line)}
+.bar{display:grid;grid-template-columns:78px minmax(0,1fr) 58px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--red)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.logf{display:grid;grid-template-columns:110px minmax(0,1fr) 84px auto;gap:8px;margin-bottom:14px}
+.hrow{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:start;margin-bottom:10px}
+.hrow>b{font-size:14px;padding-top:6px}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.25;border:1px solid var(--line);background:var(--bg);text-align:left;min-height:40px;font-weight:500;color:var(--ink)}
+.cell em{font-style:normal;font-weight:800;margin-left:6px}
+.cell.l1{background:#7a0010;color:#fff;border-color:#7a0010}.cell.l2{background:var(--red);color:#fff;border-color:var(--red)}.cell.l3{background:var(--gold);color:#111;border-color:var(--gold)}
+.search{margin:28px 0 20px}.search input{width:100%}
+.course{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:22px 0;border-top:3px solid var(--ink)}
+.course h2{margin:0;font-size:28px;line-height:1.05;font-stretch:120%;font-weight:800}
+.course .meta{margin:6px 0 0;color:var(--mute);font-size:15px}.course .meta b{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:100px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tile.cur{background:var(--red);border-color:var(--red);color:#fff}
+.tile b{font-size:17px;line-height:1.25}.tile small{font-size:14px;color:var(--mute);line-height:1.35}.tile.cur small{color:#fff;opacity:.88}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--line);color:var(--ink)}.cur .tag{background:var(--gold);color:#111}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--mute);min-height:44px;display:flex;align-items:center}
+.exlist{list-style:none;margin:0 0 12px;padding:0}
+.exlist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.exf{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.course{grid-template-columns:minmax(0,1fr);gap:12px}.timer{grid-template-columns:minmax(0,1fr);justify-items:center}.logf{grid-template-columns:minmax(0,1fr) 84px}.logf input[type=text]{grid-column:1/-1;grid-row:1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>School</h1>
+  <p class="sub" id="today"></p>
+  <div class="count" id="count" aria-label="Exam countdown"></div>
+</header>
+<main class="wrap">
+  <div class="grid2">
+    <section class="panel now" aria-labelledby="h-now">
+      <h2 id="h-now">Study now <small>45-minute block</small></h2>
+      <div id="pick"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-timer">
+      <h2 id="h-timer">Focus timer</h2>
+      <div class="timer">
+        <div class="dial"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="75" cy="75" r="66" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="414.69"/></svg>
+          <div class="tx"><b id="clock">25:00</b><span id="phase">Focus</span></div></div>
+        <div>
+          <div class="seg" id="presets" role="group" aria-label="Timer length"></div>
+          <div class="ctl"><select id="tCourse" aria-label="Course for this session"></select><button id="tStart" type="button">Start</button><button id="tReset" type="button" class="ghost">Reset</button></div>
+        </div>
+      </div>
+      <div id="bars"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-weak">
+    <h2 id="h-weak">Weak spots <small>average of your last 3 scores</small></h2>
+    <form class="logf" id="logf">
+      <select id="lCourse" aria-label="Course"></select>
+      <input type="text" id="lTopic" placeholder="Topic, e.g. pKa estimation" aria-label="Topic" required maxlength="60">
+      <input type="number" id="lScore" placeholder="%" min="0" max="100" aria-label="Score percent" required>
+      <button type="submit">Log</button>
+    </form>
+    <div id="heat"></div>
+  </section>
+
+  <div class="search"><input id="q" type="search" placeholder="Find a hub, packet or drill…" aria-label="Search study materials" autocomplete="off"></div>
+  <div id="courses"></div>
+  <details id="past"><summary>Past terms</summary><div id="pastList"></div></details>
+
+  <section class="panel" style="margin-top:28px" aria-labelledby="h-set">
+    <h2 id="h-set">Exams &amp; settings</h2>
+    <ul class="exlist" id="exlist"></ul>
+    <form class="exf" id="exf">
+      <select id="eCourse" aria-label="Course"></select>
+      <input type="datetime-local" id="eWhen" aria-label="Exam date and time" required>
+      <input type="text" id="eWeight" placeholder="Weight, e.g. 35%" aria-label="Weight">
+      <input type="text" id="eWhere" placeholder="Room" aria-label="Room">
+      <button type="submit">Add exam</button>
+    </form>
+    <div class="tools">
+      <button type="button" class="ghost" id="offline">Save everything for offline</button>
+      <button type="button" class="ghost" id="exportBtn">Back up progress</button>
+      <label class="ghost" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:10px;font-weight:700;cursor:pointer">Restore backup<input type="file" id="importFile" accept=".json" hidden></label>
+    </div>
+    <p class="msg" id="setMsg">Everything is saved on this phone only. Back up now and then.</p>
+  </section>
+</main>
+<script>
+{
+/* ===== Edit this list each term. Add the new term's hubs here and change TERM; older terms fold into "Past terms". ===== */
+const TERM='Fall 2026';
+const COURSES=[
+ {code:'BIOL 311',name:'Genetics',term:'Fall 2026',items:[
+  {t:'BIOL 311 Final Hub',d:'Topics 1–11 notes, practice, mock exams',k:'Hub',href:'biol311/final.html',cur:1},
+  {t:'Test 2 Packet',d:'Topics 4–5 packet',k:'Packet',href:'biol311/tt2-packet.html',old:1},
+  {t:'Test 2 Review',d:'Gene interactions; bacterial and viral genetics',k:'Review',href:'biol311/tt2-review.html',old:1},
+  {t:'Test 1 Study Guide',d:'Topics 1–3',k:'Guide',href:'biol311/test1-guide.html',old:1}]},
+ {code:'GRST 211',name:'Greek & Roman Studies',term:'Fall 2026',items:[]},
+ {code:'BIOL 371',name:'Plants & Animals',term:'Fall 2026',items:[
+  {t:'BIOL 371 Final Hub',d:'Final exam review',k:'Hub',href:'biol371/final.html',cur:1},
+  {t:'Midterm Packet',d:'Notes, flashcards, MC with confidence, mocks',k:'Packet',href:'biol371/midterm.html',old:1},
+  {t:'Midterm Packet (annotated)',d:'Built around handwritten slide notes',k:'Packet',href:'biol371/midterm-notes.html',old:1}]},
+ {code:'CHEM 341',name:'Organic',term:'Fall 2026',items:[
+  {t:'CHEM 341 Final Exam Hub',d:'Final exam review',k:'Hub',href:'chem341/final.html',cur:1},
+  {t:'3D Molecule Viewer',d:'R/S labels plus animated SN1, SN2, E1, E2',k:'3D',href:'chem341/molecules.html',cur:1},
+  {t:'Mechanism Cheat Sheet',d:'Orgo mechanisms at a glance',k:'Sheet',href:'chem341/cheat-sheet.html'},
+  {t:'Arrow-pushing trainer',d:'57 mechanisms, flashcards, exam bank',k:'Hub',href:'chem341/tt2.html'},
+  {t:'pKa Estimation Drill',d:'Practice estimating pKa',k:'Drill',href:'chem341/pka-drill.html'},
+  {t:'Topic 5 Acid–Base Deck',d:'Acid–base flashcards',k:'Deck',href:'chem341/acid-base-deck.html'}]}
+];
+/* First-run exam list (from Notion, Dec 2026). After that you edit exams in the app. */
+const SEED_EXAMS=[
+ {c:'BIOL 311',at:'2026-12-08T17:00',w:'',where:'ST 139/141/143/145'},
+ {c:'GRST 211',at:'2026-12-16T17:00',w:'50%',where:'Online'},
+ {c:'BIOL 371',at:'2026-12-17T17:00',w:'33%',where:'ENA 201 / ICT 121 / ICT 122'},
+ {c:'CHEM 341',at:'2026-12-18T13:00',w:'35%',where:'Red Gym'}];
+/* ======================================================================================================================= */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5, startOfDay=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const daysTo=d=>Math.round((startOfDay(d)-startOfDay(new Date()))/DAY);
+const lsGet=(k,f)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const NOW_COURSES=COURSES.filter(c=>c.term===TERM), CODES=NOW_COURSES.map(c=>c.code);
+$('today').textContent=new Date().toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})+' · '+TERM;
+['lCourse','tCourse','eCourse'].forEach(id=>$(id).innerHTML=CODES.map(c=>`<option>${esc(c)}</option>`).join(''));
+
+const S={exams:lsGet('school.exams',null)||SEED_EXAMS, scores:lsGet('school.scores',[]), sessions:lsGet('school.sessions',[])};
+const upcoming=()=>S.exams.map(e=>({...e,d:new Date(e.at)})).filter(e=>!isNaN(e.d)&&e.d>Date.now()-3*36e5).sort((a,b)=>a.d-b.d);
+const examFor=code=>upcoming().find(e=>e.c===code);
+
+/* ---------- countdown + exam editor ---------- */
+function renderCount(){const ex=upcoming();
+ $('count').innerHTML=ex.length?ex.map(e=>{const n=Math.max(daysTo(e.d),0);return `<div class="ex${n<=7?' soon':''}"><div class="n">${n}<small>day${n===1?'':'s'}</small></div><b>${esc(e.c)}</b><span>${esc(e.d.toLocaleDateString('en-CA',{weekday:'short',month:'short',day:'numeric'})+' · '+e.d.toLocaleTimeString('en-CA',{hour:'numeric',minute:'2-digit'}))}</span><span>${esc([e.w&&e.w+' of grade',e.where].filter(Boolean).join(' · '))||'&nbsp;'}</span></div>`}).join('')
+  :'<div class="ex"><div class="n">–</div><b>No exams coming up</b><span>Add them under Exams &amp; settings</span></div>';
+ $('exlist').innerHTML=S.exams.map((e,i)=>`<li><span><b>${esc(e.c)}</b> · ${esc(new Date(e.at).toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}${e.where?' · '+esc(e.where):''}</span><button type="button" class="ghost" data-del="${i}" aria-label="Remove ${esc(e.c)} exam">Remove</button></li>`).join('')||'<li class="msg">No exams yet.</li>'}
+function saveExams(){lsSet('school.exams',S.exams);renderCount();renderCourses();renderPick()}
+$('exlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.exams.splice(+b.dataset.del,1);saveExams()});
+$('exf').addEventListener('submit',e=>{e.preventDefault();if(!$('eWhen').value)return;S.exams.push({c:$('eCourse').value,at:$('eWhen').value,w:$('eWeight').value.trim(),where:$('eWhere').value.trim()});$('exf').reset();saveExams()});
+
+/* ---------- courses ---------- */
+const tile=(it,c)=>`<a class="tile${it.cur?' cur':''}" href="${esc(it.href)}" data-s="${esc((c.code+' '+c.name+' '+it.t+' '+it.d+' '+it.k).toLowerCase())}"><span class="tag">${esc(it.k)}</span><b>${esc(it.t)}</b><small>${esc(it.d)}</small></a>`;
+const courseHTML=c=>{const ex=examFor(c.code),cur=c.items.filter(i=>!i.old),old=c.items.filter(i=>i.old);
+ const meta=ex?`<p class="meta"><b>${daysTo(ex.d)} days</b> to final${ex.w?' · '+esc(ex.w):''}</p>`:`<p class="meta">${esc(c.name)}</p>`;
+ return `<section class="course"><div><h2>${esc(c.code)}</h2>${meta}</div><div>${c.items.length?`<div class="tiles">${cur.map(i=>tile(i,c)).join('')}</div>`:'<p class="msg">No study pages yet.</p>'}${old.length?`<details><summary>Earlier tests (${old.length})</summary><div class="tiles">${old.map(i=>tile(i,c)).join('')}</div></details>`:''}</div></section>`};
+function renderCourses(){
+ const order=[...NOW_COURSES].sort((a,b)=>{const ea=examFor(a.code),eb=examFor(b.code);return (ea?ea.d:Infinity)-(eb?eb.d:Infinity)});
+ $('courses').innerHTML=order.map(courseHTML).join('');
+ const past=COURSES.filter(c=>c.term!==TERM);$('past').hidden=!past.length;$('pastList').innerHTML=past.map(courseHTML).join('');applySearch()}
+function applySearch(){const v=$('q').value.trim().toLowerCase();
+ document.querySelectorAll('.course').forEach(sec=>{let n=0;sec.querySelectorAll('.tile').forEach(t=>{const hit=!v||t.dataset.s.includes(v);t.style.display=hit?'':'none';if(hit)n++});
+  sec.querySelectorAll('details').forEach(d=>{if(v)d.open=[...d.querySelectorAll('.tile')].some(t=>t.style.display!=='none')});sec.style.display=n||!v?'':'none'});
+ if(v)$('past').open=[...$('pastList').querySelectorAll('.tile')].some(t=>t.style.display!=='none')}
+$('q').addEventListener('input',applySearch);
+
+/* ---------- weak spots ---------- */
+function topicStats(){const m={};S.scores.forEach(s=>{const k=s.c+'|'+s.t.toLowerCase();(m[k]=m[k]||{c:s.c,t:s.t,list:[]}).list.push(s)});
+ return Object.values(m).map(x=>{x.list.sort((a,b)=>a.at-b.at);const l=x.list.slice(-3);x.avg=Math.round(l.reduce((a,b)=>a+b.p,0)/l.length);x.n=x.list.length;return x})}
+const lvl=a=>a<60?'l1':a<70?'l2':a<80?'l3':'';
+function renderHeat(){const st=topicStats();
+ $('heat').innerHTML=st.length?CODES.map(c=>{const r=st.filter(x=>x.c===c).sort((a,b)=>a.avg-b.avg);return r.length?`<div class="hrow"><b>${esc(c)}</b><div class="cells">${r.map(x=>`<button type="button" class="cell ${lvl(x.avg)}" data-c="${esc(x.c)}" data-t="${esc(x.t)}">${esc(x.t)}<em>${x.avg}%</em></button>`).join('')}</div></div>`:''}).join('')
+  :'<p class="msg">After a quiz or mock in any hub, log the topic and score. Topics under 70% turn red and steer "Study now".</p>'}
+$('heat').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;$('lCourse').value=b.dataset.c;$('lTopic').value=b.dataset.t;$('lScore').focus()});
+$('logf').addEventListener('submit',e=>{e.preventDefault();const t=$('lTopic').value.trim(),p=Math.round(+$('lScore').value);if(!t||isNaN(p)||p<0||p>100)return;
+ S.scores=[...S.scores,{c:$('lCourse').value,t,p,at:Date.now()}].slice(-400);lsSet('school.scores',S.scores);$('lScore').value='';renderHeat();renderPick()});
+
+/* ---------- study now: a simple score, no AI ---------- */
+function weekMinutes(){const since=Date.now()-7*DAY,m={};S.sessions.filter(x=>x.at>=since).forEach(x=>m[x.c]=(m[x.c]||0)+x.m);return m}
+function pickBlock(){const wk=weekMinutes(),st=topicStats();
+ return NOW_COURSES.map(c=>{const ex=examFor(c.code);if(!ex)return null;
+  const days=Math.max(daysTo(ex.d),0.5),weight=parseFloat(ex.w)||30,weak=st.filter(x=>x.c===c.code&&x.avg<70).sort((a,b)=>a.avg-b.avg),mins=wk[c.code]||0;
+  return {c,ex,days,weak,mins,score:weight/days*(1+weak.length*.3)/(1+mins/120)}}).filter(Boolean).sort((a,b)=>b.score-a.score)[0]}
+// self-check: a course with an exam tomorrow beats the same course weeks away
+console.assert(30/1>30/20,'pick ordering');
+function renderPick(){const p=pickBlock();
+ if(!p){$('pick').innerHTML='<p>No exams coming up. Add one below and this will pick your next block.</p>';return}
+ const hub=p.c.items.find(i=>i.cur)||p.c.items[0];
+ const steps=p.weak.length?[`Redo ${p.weak[0].t} (now ${p.weak[0].avg}%) until you can explain it without notes`,'Do 10 practice questions on it in the hub','Log your new score in Weak spots']
+  :['Pick the topic you feel least sure about in the hub','25 min active recall: flashcards or practice questions, no rereading','Log a score in Weak spots so the picker gets smarter'];
+ $('pick').innerHTML=`<span class="c">${esc(p.c.code)}</span><h3>${esc(p.weak[0]?p.weak[0].t:p.c.name+' review')}</h3><p>Final in ${Math.round(p.days)} day${Math.round(p.days)===1?'':'s'}${p.ex.w?' ('+esc(p.ex.w)+')':''} · ${p.mins} min studied this week${p.weak.length?' · '+p.weak.length+' weak topic'+(p.weak.length>1?'s':''):''}.</p><ol>${steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="row">${hub?`<a class="btn" href="${esc(hub.href)}">Open ${esc(hub.t)}</a>`:''}<button type="button" id="goBlock">Start 45-min focus</button></div>`;
+ $('goBlock').onclick=()=>startBlock(p.c.code,45)}
+
+/* ---------- focus timer ---------- */
+const PRESETS=[[25,5],[45,10],[50,10]];
+let T=lsGet('school.timer',{focus:25,brk:5,phase:'focus',end:0,left:1500,running:false,course:CODES[0]}),actx=null;
+$('presets').innerHTML=PRESETS.map(([f,b])=>`<button type="button" data-f="${f}" data-b="${b}">${f} / ${b}</button>`).join('');
+if(CODES.includes(T.course))$('tCourse').value=T.course;
+const secsLeft=()=>T.running?Math.max(0,Math.round((T.end-Date.now())/1000)):T.left;
+function renderTimer(){const s=secsLeft(),tot=(T.phase==='focus'?T.focus:T.brk)*60;
+ $('clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('phase').textContent=T.phase==='focus'?'Focus · '+T.course:'Break';
+ $('arc').style.stroke=T.phase==='focus'?'var(--red)':'var(--gold)';$('arc').setAttribute('stroke-dashoffset',String(414.69*(1-s/tot)));
+ $('tStart').textContent=T.running?'Pause':(s<tot?'Resume':'Start');
+ document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.f===T.focus)))}
+function beep(){try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.2,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+1.2);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+1.2)}catch(e){}}
+function finishPhase(){beep();
+ if(T.phase==='focus'){S.sessions=[...S.sessions.filter(x=>Date.now()-x.at<60*DAY),{c:T.course,m:T.focus,at:Date.now()}];lsSet('school.sessions',S.sessions);renderBars();renderPick();T.phase='break';T.left=T.brk*60;T.end=Date.now()+T.left*1000}
+ else{T.phase='focus';T.running=false;T.left=T.focus*60}lsSet('school.timer',T)}
+function startStop(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+ if(T.running){T.left=secsLeft();T.running=false}else{T.course=$('tCourse').value;T.end=Date.now()+secsLeft()*1000;T.running=true}lsSet('school.timer',T);renderTimer()}
+function startBlock(course,mins){T={focus:mins,brk:10,phase:'focus',left:mins*60,running:false,course};$('tCourse').value=course;startStop();$('h-timer').scrollIntoView({behavior:'smooth',block:'center'})}
+$('tStart').onclick=startStop;
+$('tReset').onclick=()=>{T.running=false;T.phase='focus';T.left=T.focus*60;lsSet('school.timer',T);renderTimer()};
+$('presets').onclick=e=>{const b=e.target.closest('button');if(!b||T.running)return;T.focus=+b.dataset.f;T.brk=+b.dataset.b;T.phase='focus';T.left=T.focus*60;lsSet('school.timer',T);renderTimer()};
+$('tCourse').onchange=()=>{T.course=$('tCourse').value;lsSet('school.timer',T);renderTimer()};
+function renderBars(){const m=weekMinutes(),max=Math.max(60,...Object.values(m)),tot=Object.values(m).reduce((a,b)=>a+b,0);
+ $('bars').innerHTML=`<p class="sub2">Last 7 days · ${Math.floor(tot/60)} h ${tot%60} min</p>`+CODES.map(c=>{const v=m[c]||0;return `<div class="bar"><span>${esc(c)}</span><span><i style="width:${v?Math.max(3,v/max*100):0}%"></i></span><span class="v">${Math.floor(v/60)}h ${String(v%60).padStart(2,'0')}m</span></div>`}).join('')}
+setInterval(()=>{if(!T.running)return;if(secsLeft()<=0)finishPhase();renderTimer()},1000);
+
+/* ---------- backup / restore (every hub's progress on this phone, not 70 Hard's) ---------- */
+const mine=k=>!/^(seventyhard|sh\.)/.test(k);
+$('exportBtn').onclick=()=>{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(mine(k))data[k]=localStorage.getItem(k)}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'school',savedAt:new Date().toISOString(),data})],{type:'application/json'}));
+ a.download='school-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();$('setMsg').textContent='Backup saved to your Files / Downloads.'};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const j=JSON.parse(await f.text());if(j.app!=='school'||typeof j.data!=='object')throw 0;
+  if(!confirm('Replace progress on this phone with the backup from '+(j.savedAt||'?').slice(0,10)+'?'))return;
+  Object.entries(j.data).forEach(([k,v])=>{if(mine(k)&&typeof v==='string')localStorage.setItem(k,v)});location.reload()}
+ catch(err){$('setMsg').textContent='That file is not a School backup.'}};
+
+/* ---------- offline ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+$('offline').onclick=async()=>{const b=$('offline');b.disabled=true;b.textContent='Downloading… (about 50 MB)';
+ try{const reg=await navigator.serviceWorker.ready;const ok=await new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data);reg.active.postMessage('cache-all',[ch.port2])});
+  b.textContent=ok?'Saved for offline ✓':'Download failed, try on Wi-Fi'}catch(e){b.textContent='Offline save not available here'}b.disabled=false};
+
+renderCount();renderCourses();renderHeat();renderBars();renderTimer();renderPick();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html><html><head><script>window.__ls=(function(){var P="p:pka:",s=null;try{s=window["local"+"Storage"]}catch(e){}function ks(){var a=[];try{for(var i=0;i<s.length;i++){var k=s.key(i);if(k&&k.indexOf(P)===0)a.push(k.slice(P.length))}}catch(e){}return a}return{getItem:function(k){try{return s.getItem(P+k)}catch(e){return null}},setItem:function(k,v){if(!s)throw new Error("storage unavailable");s.setItem(P+k,String(v))},removeItem:function(k){try{s.removeItem(P+k)}catch(e){}},clear:function(){ks().forEach(function(k){try{s.removeItem(P+k)}catch(e){}})},key:function(i){return ks()[i]||null},get length(){return ks().length}}})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet"><style id="ucalgary-theme">:root{--bg:#ffffff;--surface:#f6f6f6;--ink:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-ink:#ffffff;--chip:#efefef;--hl:#fff4c2;--hl-ink:#5a4300;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root[data-theme=light],:root[data-theme="light"]{--bg:#ffffff;--surface:#f6f6f6;--ink:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-ink:#ffffff;--chip:#efefef;--hl:#fff4c2;--hl-ink:#5a4300;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root:not([data-theme="light"]){--bg:#0f0f10;--surface:#19191b;--ink:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2c;--accent:#ff4d5e;--accent-ink:#0f0f10;--chip:#232325;--hl:#3a3000;--hl-ink:#ffe27a;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}:root[data-theme=dark],:root[data-theme="dark"]{--bg:#0f0f10;--surface:#19191b;--ink:#f2f2f2;--muted:#a3a3a3;--line:#2a2a2c;--accent:#ff4d5e;--accent-ink:#0f0f10;--chip:#232325;--hl:#3a3000;--hl-ink:#ffe27a;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}@media (prefers-color-scheme:light){:root:not([data-theme]){--bg:#ffffff;--surface:#f6f6f6;--ink:#111111;--muted:#5c5c5c;--line:#e4e4e4;--accent:#d6001c;--accent-ink:#ffffff;--chip:#efefef;--hl:#fff4c2;--hl-ink:#5a4300;--display:Archivo,system-ui,sans-serif;--body:Archivo,system-ui,sans-serif;}}h1,h2,h3{font-stretch:112%}</style></head><body><div id="__school_bar" style="position:sticky;top:0;z-index:2147483000;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;background:#d6001c;border-bottom:3px solid #ffcd00;font:600 15px/1 system-ui,sans-serif"><a href="../index.html" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px">&#8592; School dashboard</a></div>
+<title>pKa Estimation Drill</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one study column; the answer reveals a pKa number line placing guess vs actual, then the reasoning chain. Shares the Topic 5 deck's palette. */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#18212b; --muted:#5b6876; --line:#d5dbe2;
+  --accent:#2f5bd3; --accent-ink:#ffffff; --again:#c2410c; --got:#15803d; --warn:#b45309; --chip:#e2e7ee; --hl:#fde68a; --hl-ink:#7c2d12;
+  --display:"Familjen Grotesk",system-ui,sans-serif;
+  --body:"Source Sans 3",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10151b; --surface:#19212a; --ink:#e6ebf1; --muted:#97a4b3; --line:#2b3642;
+  --accent:#7d9cf5; --accent-ink:#0d1420; --again:#fb923c; --got:#4ade80; --warn:#fbbf24; --chip:#232d38; --hl:#78350f; --hl-ink:#fde68a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10151b; --surface:#19212a; --ink:#e6ebf1; --muted:#97a4b3; --line:#2b3642;
+  --accent:#7d9cf5; --accent-ink:#0d1420; --again:#fb923c; --got:#4ade80; --warn:#fbbf24; --chip:#232d38; --hl:#78350f; --hl-ink:#fde68a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:640px;margin:0 auto;padding-block:20px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px}
+header h1{font-family:var(--display);font-weight:700;font-size:1.6rem;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tag{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.mol{font:700 1.45rem var(--mono);line-height:1.4;overflow-wrap:anywhere}
+.mol mark{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 3px}
+.name{color:var(--muted);margin-top:-8px}
+.which{font-size:.95rem}
+.guess{display:flex;gap:10px;align-items:stretch}
+.guess input{flex:1;min-width:0;font:700 1.2rem var(--mono);padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.guess button,.actions button,.end button{font:700 1rem var(--display);padding:12px 18px;border-radius:10px;border:0;cursor:pointer}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.opts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vtoggle{font:600 .85rem var(--body);border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.vtoggle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.vhint{font-size:.9rem;color:var(--muted);background:var(--bg);border-radius:10px;padding:10px 12px}
+.vhint span{display:block;margin-top:4px;font:700 .95rem var(--mono);color:var(--accent)}
+.guess .sign{background:var(--chip);color:var(--ink);font:700 1.3rem var(--mono);padding:0 16px;min-width:52px}
+.ghost{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:0;align-self:flex-start}
+.result{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.verdict b{font:700 2rem var(--mono)}
+.v-good{color:var(--got)}.v-close{color:var(--warn)}.v-off{color:var(--again)}
+.line{position:relative;height:46px;margin:4px 6px 0}
+.line .axis{position:absolute;left:0;right:0;top:18px;height:4px;border-radius:2px;
+  background:linear-gradient(90deg,#d7263d,#f08a24,#e6d32a,#6fbf4a,#1d9a8a,#2f63c0,#6a3fa8,#5e2a6b)}
+.line .tick{position:absolute;top:26px;font:500 .68rem var(--mono);color:var(--muted);transform:translateX(-50%)}
+.pin{position:absolute;top:6px;width:2px;height:28px;transform:translateX(-50%)}
+.pin span{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font:700 .7rem var(--mono);white-space:nowrap}
+.pin.act{background:var(--ink)}.pin.act span{color:var(--ink)}
+.pin.you{background:var(--accent)}.pin.you span{color:var(--accent);top:30px}
+.steps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.steps b{font-weight:600}
+.num{font-family:var(--mono);font-size:.92em}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-again{background:transparent;color:var(--again);border:2px solid var(--again)!important}
+.btn-got{background:var(--got);color:var(--surface)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+.ladder{overflow-x:auto;margin-top:10px}
+.ladder table{border-collapse:collapse;width:100%;font-size:.92rem}
+.ladder td{padding:4px 10px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ladder td:first-child{font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.end{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 20px;display:flex;flex-direction:column;gap:10px}
+.end h2{font-family:var(--display);margin:0;font-size:1.3rem}.end p{margin:0;color:var(--muted)}
+.end .secondary{background:var(--chip);color:var(--ink)}
+.foot{font-size:.85rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>pKa Estimation Drill</h1>
+    <p>Find the highlighted H. Pick an anchor, adjust, commit to a number.</p>
+  </header>
+  <div class="meta"><span id="left"></span><span id="score"></span></div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by family"></div>
+  <div id="stage"></div>
+  <details>
+    <summary>Anchor ladder (peek only if stuck)</summary>
+    <div class="ladder"><table>
+      <tr><td>&lt; 0</td><td>H₃O⁺, H₂SO₄, HCl, HBr, HI</td></tr>
+      <tr><td>~5</td><td>Carboxylic acid O–H (HF ≈ 3)</td></tr>
+      <tr><td>~10</td><td>Phenol, thiol, ammonium (R₃NH⁺), HCN, HCO₃⁻</td></tr>
+      <tr><td>~15</td><td>Alcohol O–H, water 15.7</td></tr>
+      <tr><td>~20</td><td>α-H of ketone / aldehyde</td></tr>
+      <tr><td>~25</td><td>Terminal alkyne, α-H of ester</td></tr>
+      <tr><td>~30</td><td>α-H of amide</td></tr>
+      <tr><td>~35</td><td>Amine N–H, H₂</td></tr>
+      <tr><td>~45–50</td><td>Alkene / alkane C–H</td></tr>
+    </table></div>
+  </details>
+  <div class="foot">Within 1 unit = spot on. Within 3 = right neighbourhood. Exam ranking questions need the neighbourhood and the reasoning, not the decimal.</div>
+</div>
+
+<script>
+// [family, formula with <mark>H</mark>, name, which H, pKa, reasoning steps]
+const P = (s)=>`<span class="num">${s}</span>`;
+const DATA = [
+// ---- Basics: the reference molecules straight from Templates 5 & 5b
+["Basics","C<mark>H</mark>₄","methane","a C–H",48,[
+ "<b>Template 5, n = 2 row:</b> CH₄ → NH₃ → H₂O → HF.",
+ "Conjugate base CH₃⁻ puts the charge on carbon, the least electronegative atom in the row. No resonance, sp³.",
+ "Nothing stabilizes it → 48, the weakest acid of the row."]],
+["Basics","<mark>H</mark>–NH₂","ammonia","an N–H",38,[
+ "<b>Same row, one step right of CH₄ (48).</b>",
+ "N is more electronegative than C, so NH₂⁻ holds the negative charge better than CH₃⁻.",
+ "~10 units more acidic → 38."]],
+["Basics","<mark>H</mark>–OH","water","an O–H",15.7,[
+ "<b>Same row, one more step right (NH₃ 38).</b>",
+ "O is more electronegative again, so HO⁻ is far more stable than NH₂⁻.",
+ "→ 15.7. Memorize it: every alcohol is estimated from here."]],
+["Basics","<mark>H</mark>–F","hydrofluoric acid","the H",3.1,[
+ "<b>End of the row:</b> 48 → 38 → 15.7 → 3.1.",
+ "F is the most electronegative atom, so F⁻ is the most stable base in the row.",
+ "Across a row, electronegativity decides → 3.1."]],
+["Basics","<mark>H</mark>–Cl","hydrochloric acid","the H",-8,[
+ "<b>Down the group from HF (3).</b>",
+ "Cl is larger than F, so the negative charge spreads over a bigger, more polarizable cloud.",
+ "Down a group, size beats electronegativity → jumps all the way to −8."]],
+["Basics","<mark>H</mark>–Br","hydrobromic acid","the H",-9,[
+ "<b>Down the group from HCl (−8).</b>",
+ "Br⁻ is larger again, so its charge is even more spread out.",
+ "→ −9."]],
+["Basics","<mark>H</mark>–I","hydroiodic acid","the H",-10,[
+ "<b>Bottom of the series:</b> HF 3, HCl −8, HBr −9, HI −10.",
+ "I⁻ is the largest and most polarizable halide, so it is the most stable base.",
+ "Strongest HX acid → −10, even though HF has the more electronegative atom."]],
+["Basics","<mark>H</mark>–SH","hydrogen sulfide","an S–H",7,[
+ "<b>Compare to water (15.7), one row up in group 16.</b>",
+ "S is larger and more polarizable than O, so HS⁻ is more stable than HO⁻.",
+ "Same group → size wins → ~9 units more acidic → 7."]],
+["Basics","CH₃C<mark>H</mark>₃","ethane","a C–H",50,[
+ "<b>Hybridization series start:</b> sp³ carbon, 25% s.",
+ "The carbanion's lone pair sits in an sp³ orbital far from the nucleus. No resonance, no EN atom.",
+ "→ ~50. C–H bond: 1.11 Å, 98 kcal/mol."]],
+["Basics","H₂C=C<mark>H</mark>₂","ethene","a C–H",45,[
+ "<b>sp² carbon, 33% s.</b>",
+ "Slightly more s character holds the lone pair closer. It sits in the molecular plane, so it can't resonate with the π bond.",
+ "Template range ~45–50. C–H bond: 1.11 Å, 108 kcal/mol."]],
+["Basics","HC≡C<mark>H</mark>","ethyne (acetylene)","a C–H",25,[
+ "<b>sp carbon, 50% s.</b>",
+ "The lone pair is held tightly near the nucleus, so the acetylide anion is far more stable than ethyl or vinyl anions.",
+ "→ 25. Its C–H bond is the strongest (1.06 Å, 128 kcal/mol), which proves bond strength does not predict acidity."]],
+["Basics","<mark>H</mark>–H","hydrogen gas","either H",35,[
+ "<b>Template table:</b> sits on the ~35 line with amines.",
+ "H⁻ (hydride) is small, has no resonance and no electronegative atom to carry the charge.",
+ "→ ~35."]],
+["Basics","(CH₃)₂N–<mark>H</mark>","dimethylamine (an amine N–H)","the N–H",35,[
+ "<b>Template table:</b> amine N–H ≈ 35.",
+ "R₂N⁻ has its charge on N with no resonance. Same story as NH₂⁻ from ammonia (38).",
+ "→ ~35–38. Its conjugate base R₂N⁻ (an amine anion, nothing to do with amide C=O compounds) easily deprotonates alcohols."]],
+["Basics","CH₃O<mark>H</mark>","methanol (an alcohol)","the O–H",15.5,[
+ "<b>Template table:</b> alcohols ≈ 15. Water is 15.7.",
+ "CH₃O⁻ is just HO⁻ with a methyl in place of an H. Charge on one O, no resonance.",
+ "→ 15.5. Bulkier alcohols creep higher (worse solvation)."]],
+["Basics","CH₃S<mark>H</mark>","methanethiol (a thiol)","the S–H",10.4,[
+ "<b>Template table:</b> thiols ≈ 10.",
+ "Compare methanol (15.5): swap O for the larger, more polarizable S.",
+ "Size beats electronegativity in a group → ~5 units lower → 10.4. (Template 5b: CH₃O⁻ deprotonates CH₃SH.)"]],
+["Basics","C₆H₅O<mark>H</mark>","phenol","the O–H",10,[
+ "<b>Template table:</b> phenol ≈ 10.",
+ "Start from an alcohol (~15). Phenoxide's charge resonates into the ring onto the ortho and para carbons.",
+ "Resonance onto carbon (less EN than O) gives a moderate drop → 10."]],
+["Basics","<mark>H</mark>₄N⁺","ammonium ion","an N–H",9.25,[
+ "<b>Template table:</b> ammonium ≈ 10.",
+ "Compare NH₃ (38). The positive charge on N makes losing H⁺ easy, because you form neutral NH₃.",
+ "Charge alone drops it ~29 units → 9.25. Alkylammoniums (R₃NH⁺) sit near 10–11."]],
+["Basics","<mark>H</mark>–C≡N","hydrogen cyanide","the H",9.2,[
+ "<b>Template table:</b> HCN ≈ 10.",
+ "The carbon in CN⁻ is sp (50% s), and the triple-bonded N pulls density inductively.",
+ "→ 9.2."]],
+["Basics","HCO₃⁻ (the O–<mark>H</mark>)","bicarbonate","the O–H",10.3,[
+ "<b>Template table:</b> HCO₃⁻ ≈ 10.",
+ "Removing H⁺ from an anion makes CO₃²⁻, a dianion. Building up negative charge is costly.",
+ "→ 10.3. Its conjugate acid H₂CO₃ is 6.4 (the NaHCO₃ test number)."]],
+["Basics","CH₃CO<mark>OH</mark>","acetic acid (a carboxylic acid)","the O–H",4.76,[
+ "<b>Template table:</b> carboxylic acid ≈ 5.",
+ "The carboxylate's charge is shared equally over two O atoms by resonance.",
+ "Methyl donates weakly → 4.76. Every inductive-effect question starts here."]],
+["Basics","CH₃C(=O)C<mark>H</mark>₃","acetone (α-H of a ketone)","an α-H",20,[
+ "<b>Template table:</b> α-H of ketones and aldehydes ≈ 20 (esters ~25, amides ~30).",
+ "The enolate's charge delocalizes from carbon onto the carbonyl O.",
+ "→ ~20. Compare ethane (50): resonance onto O is worth ~30 units."]],
+["Basics","C<mark>H</mark>₃CON(CH₃)₂","N,N-dimethylacetamide (α-H of an amide)","an α-H",30,[
+ "<b>Template table:</b> α-H of an amide ≈ 30.",
+ "N donates its lone pair into the C=O by resonance, so the carbonyl is a poor acceptor for the enolate's charge.",
+ "→ ~30. Template ladder: aldehyde ~15–17 → ketone ~20 → ester ~25 → amide ~30."]],
+["Basics","<mark>H</mark>₃O⁺","hydronium","an O–H",-1.7,[
+ "<b>Template 5b, charge on atom:</b> H₃O⁺ vs H₂O (15.7).",
+ "Positive charge on O. Losing H⁺ gives neutral, very stable water.",
+ "Charge drops it ~17 units → −1.7. Same atom: more positive = more acidic."]],
+["Basics","HO–SO₂–O<mark>H</mark>","sulfuric acid (first H)","an O–H",-3,[
+ "<b>Template table:</b> below 0.",
+ "HSO₄⁻ spreads its charge over several O atoms by resonance, and the highly oxidized S pulls density inductively.",
+ "→ about −3, a strong acid."]],
+
+// ---- O–H
+["O–H / S–H acids","CH₃CH₂O<mark>H</mark>","ethanol","the O–H",16,[
+ "<b>Anchor:</b> alcohol O–H ≈ 15.",
+ "Conjugate base CH₃CH₂O⁻: charge sits on one O, no resonance, nothing withdrawing nearby.",
+ "Ethyl is slightly bigger than methyl, a little worse solvated → nudge up to ~16."]],
+["O–H / S–H acids","(CH₃)₃CO<mark>H</mark>","tert-butanol","the O–H",18,[
+ "<b>Anchor:</b> alcohol ≈ 15.",
+ "No resonance, no induction. Same O⁻ as any alkoxide.",
+ "<b>Sterics:</b> three methyls crowd the O⁻ so water can't solvate it well → less stable base → less acidic. ~18."]],
+["O–H / S–H acids","CF₃CH₂O<mark>H</mark>","2,2,2-trifluoroethanol","the O–H",12.4,[
+ "<b>Anchor:</b> alcohol ≈ 15–16.",
+ "The CF₃ carbon is two bonds from the O. Its three F atoms give a strong <b>inductive</b> pull spreads out the O⁻ charge.",
+ "Induction is a fine-tuning effect, so it drops a few units, not ten → ~12.4."]],
+["O–H / S–H acids","p-CH₃–C₆H₄–O<mark>H</mark>","4-methylphenol (p-cresol)","the O–H",10.3,[
+ "<b>Anchor:</b> phenol = 10.",
+ "Methyl is weakly electron-donating. It pushes density toward a ring that already carries negative charge.",
+ "Slightly destabilized base → slightly less acidic, ~10.3."]],
+["O–H / S–H acids","p-O₂N–C₆H₄–O<mark>H</mark>","4-nitrophenol","the O–H",7.2,[
+ "<b>Anchor:</b> phenol = 10.",
+ "Para position is one of the carbons that carries the charge. The NO₂ there takes it by <b>resonance onto its own O</b>.",
+ "Extra resonance onto O → ~3 units more acidic → ~7.2."]],
+["O–H / S–H acids","m-O₂N–C₆H₄–O<mark>H</mark>","3-nitrophenol","the O–H",8.4,[
+ "<b>Anchor:</b> phenol = 10.",
+ "Meta carbon never carries the phenoxide charge, so NO₂ <b>can't resonate</b> with it.",
+ "Only inductive help → smaller drop than para → ~8.4."]],
+["O–H / S–H acids","2,4,6-(O₂N)₃C₆H₂O<mark>H</mark>","picric acid","the O–H",0.4,[
+ "<b>Anchor:</b> phenol = 10.",
+ "Three NO₂ groups sit at both ortho positions and the para position. Every one takes charge by resonance onto O.",
+ "Effects stack: 10 → ~7 → ~4 → ~0.4. A phenol as strong as a mineral acid."]],
+
+// ---- Carboxylic acids
+["Carboxylic acids","HCO<mark>OH</mark>","formic acid","the O–H",3.75,[
+ "<b>Anchor:</b> acetic acid 4.76.",
+ "Formic has H instead of a methyl, so no weak alkyl donation into the carboxylate.",
+ "Slightly more stable base → ~1 unit more acidic → 3.75."]],
+["Carboxylic acids","ClCH₂CO<mark>OH</mark>","chloroacetic acid","the O–H",2.86,[
+ "<b>Anchor:</b> acetic 4.76.",
+ "Cl sits on the α-carbon, right next to the COOH. Its <b>inductive</b> pull stabilizes the carboxylate.",
+ "One EWG, close by → about 2 units down → 2.86."]],
+["Carboxylic acids","CF₃CO<mark>OH</mark>","trifluoroacetic acid","the O–H",0.23,[
+ "<b>Anchor:</b> acetic 4.76.",
+ "Three F (most EN atom) on the α-carbon. Inductive effects <b>add up</b>.",
+ "~1.5 units per F, stacked → ~0.2. Nearly a strong acid."]],
+["Carboxylic acids","CH₃CHClCH₂CO<mark>OH</mark>","3-chlorobutanoic acid","the O–H",4.05,[
+ "<b>Anchor:</b> butanoic acid 4.82.",
+ "Cl is now 3 bonds from the carbonyl carbon, one farther than in 2-chloro (2.86).",
+ "Induction fades fast with distance → only ~0.8 drop → 4.05."]],
+["Carboxylic acids","NCCH₂CO<mark>OH</mark>","cyanoacetic acid","the O–H",2.5,[
+ "<b>Anchor:</b> acetic 4.76.",
+ "Nitrile is a strong <b>inductive</b> withdrawer (sp carbon bonded to EN nitrogen) on the α-carbon.",
+ "Comparable to or a bit stronger than Cl → ~2.5."]],
+["Carboxylic acids","C₆H₅CO<mark>OH</mark>","benzoic acid","the O–H",4.2,[
+ "<b>Anchor:</b> carboxylic acid ≈ 5.",
+ "Phenyl's sp² carbon is slightly more EN than an sp³ methyl, so it's mildly withdrawing.",
+ "Small push below acetic → 4.2."]],
+["Carboxylic acids","H₃N⁺–CH₂–CO<mark>OH</mark>","glycine (cationic form)","the COOH",2.34,[
+ "<b>Anchor:</b> acetic 4.76.",
+ "An NH₃⁺ on the α-carbon is a <b>positive charge</b> next door. It strongly stabilizes the new COO⁻.",
+ "Charge-based induction is big → ~2.3. That's why amino acid COOH groups sit near 2."]],
+
+// ---- N–H and ammonium
+["N–H / ammonium","CH₃N<mark>H</mark>₃⁺","methylammonium","an N–H",10.6,[
+ "<b>Anchor:</b> ammonium ion ≈ 10.",
+ "Positive charge on N makes losing H⁺ easy: you form a neutral amine.",
+ "Methyl donates electron density and stabilizes the cation slightly → a bit above NH₄⁺ (9.25) → 10.6."]],
+["N–H / ammonium","C₆H₅N<mark>H</mark>₃⁺","anilinium ion","an N–H",4.6,[
+ "<b>Anchor:</b> ammonium ≈ 10.",
+ "Losing H⁺ gives aniline, whose N lone pair is <b>delocalized into the ring</b>. That makes the neutral base extra stable.",
+ "More stable conjugate base → more acidic conjugate acid → ~4.6. (Same fact: aniline is a weak base.)"]],
+["N–H / ammonium","CF₃CH₂N<mark>H</mark>₃⁺","2,2,2-trifluoroethylammonium","an N–H",5.7,[
+ "<b>Anchor:</b> ethylammonium 10.7.",
+ "The CF₃ carbon is two bonds from N. Its three F atoms pull density away and destabilize the positive N.",
+ "Destabilized acid → gives up H⁺ more readily → ~5 units lower, 5.7. (Template 5b.)"]],
+["N–H / ammonium","CH₃C(=O)N<mark>H</mark>₂","acetamide (an amide N–H, not an amine)","an N–H",17,[
+ "<b>Anchor:</b> amine N–H ≈ 35.",
+ "The N⁻ formed can push its charge onto the carbonyl <b>O by resonance</b>.",
+ "Resonance onto O is a big effect → drops ~18 units to ~17 (alcohol territory)."]],
+
+// ---- C–H next to carbonyls
+["C–H α to C=O","C<mark>H</mark>₃CHO","acetaldehyde","an α-H (CH₃)",17,[
+ "<b>Anchor:</b> ketone α-H ≈ 20.",
+ "Aldehyde C=O has H instead of a donating alkyl, so it is more electron-hungry and accepts the enolate charge better.",
+ "→ ~17. (The aldehyde H itself is not acidic: its lone pair can't overlap the π system.)"]],
+["C–H α to C=O","C<mark>H</mark>₃CO₂CH₂CH₃","ethyl acetate","an α-H",25,[
+ "<b>Anchor:</b> ketone α-H ≈ 20.",
+ "The ester's OR <b>donates its lone pair</b> into the C=O by resonance. The carbonyl is already partly 'full'.",
+ "Enolate is less stabilized → ~5 units less acidic → 25."]],
+["C–H α to C=O","CH₃COC<mark>H</mark>₂COCH₃","2,4-pentanedione","a CH₂ H (between the C=O)",9,[
+ "<b>Anchor:</b> ketone α-H ≈ 20.",
+ "This carbon is flanked by <b>two</b> C=O. The enolate charge spreads onto both oxygens.",
+ "Double resonance stabilization → ~11 units lower → ~9. Phenol-level acidity."]],
+["C–H α to C=O","CH₃COC<mark>H</mark>₂CO₂Et","ethyl acetoacetate","a CH₂ H (between the C=O)",11,[
+ "<b>Anchor:</b> 2,4-pentanedione 9.",
+ "One of the two carbonyls is now an ester, which donates by resonance and accepts charge less well.",
+ "→ ~2 units less acidic → ~11."]],
+["C–H α to C=O","EtO₂CC<mark>H</mark>₂CO₂Et","diethyl malonate","a CH₂ H (between the C=O)",13,[
+ "<b>Anchor:</b> 2,4-pentanedione 9.",
+ "Both carbonyls are esters. Each one is a weaker charge acceptor than a ketone.",
+ "Two downgrades → ~13."]],
+["C–H α to C≡N / NO₂","C<mark>H</mark>₃NO₂","nitromethane (a nitro group, no C=O)","a C–H",10.2,[
+ "<b>Anchor:</b> alkane C–H ≈ 50.",
+ "The carbanion's charge resonates onto the NO₂ oxygens, and the N⁺ pulls inductively too.",
+ "Nitro is a better acceptor than a ketone C=O → ~10."]],
+["C–H α to C≡N / NO₂","C<mark>H</mark>₃C≡N","acetonitrile (a nitrile, no C=O)","a C–H on the CH₃",25,[
+ "<b>Anchor:</b> alkane C–H ≈ 50. The CH₃ is an ordinary sp³ carbon; the C≡N is what changes things.",
+ "Removing H gives ⁻CH₂–C≡N ↔ CH₂=C=N⁻. The charge resonates onto the <b>nitrile N</b>, and the sp carbon plus N also pull inductively.",
+ "N is less EN than O, so it holds the charge less well than a carbonyl O does (ketone α-H ≈ 20) → ~25. Same neighbourhood as an ester α-H."]],
+
+// ---- Hydrocarbons
+["Hydrocarbons","C₆H₅C<mark>H</mark>₃","toluene","a CH₃ (benzylic) H",41,[
+ "<b>Anchor:</b> alkane ≈ 50.",
+ "Benzylic anion: charge resonates into the ring (ortho/para carbons).",
+ "Resonance onto carbon only, so a modest drop → ~41."]],
+["Hydrocarbons","C₅H₆ (C<mark>H</mark>₂ of the ring)","cyclopentadiene","an sp³ CH₂ H",16,[
+ "<b>Anchor:</b> alkane ≈ 50.",
+ "Removing H gives the cyclopentadienyl anion: 6 π electrons in a planar ring → <b>aromatic</b> (Template 4).",
+ "Aromatic stabilization + 5-way charge sharing → ~16. Alcohol-level, from a hydrocarbon."]],
+
+// ---- Atom & inorganic
+["O–H / S–H acids","CH₃CH₂S<mark>H</mark>","ethanethiol (a thiol)","the S–H",10.6,[
+ "<b>Anchor:</b> thiol ≈ 10 (methanethiol 10.4).",
+ "Compare ethanol (16): same skeleton with S in place of O. S is larger and more polarizable, so EtS⁻ holds the charge better than EtO⁻.",
+ "Ethyl vs methyl barely matters → 10.6."]],
+["O–H / S–H acids","HO–C(=O)–O<mark>H</mark>","carbonic acid (first H; not a carboxylic acid, no C–C bond)","an O–H",6.4,[
+ "<b>Anchor:</b> carboxylic acid ≈ 5, because it has the same O=C–OH unit.",
+ "HCO₃⁻ spreads charge over O atoms by resonance, but the third O's lone pair donates into the C=O and weakens it.",
+ "→ 6.4. Key number for the NaHCO₃ test."]],
+];
+
+const DECK = DATA.map((d,i)=>({id:i,fam:d[0],mol:d[1],name:d[2],which:d[3],pka:d[4],steps:d[5]}));
+const FAMS=["All",...new Set(DECK.map(d=>d.fam))];
+let fam="All", queue=[], missed=new Set(), errs=[], state="ask", lastGuess=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=()=>DECK.filter(d=>fam==="All"||d.fam===fam);
+let best={}; try{best=JSON.parse(__ls.getItem("pka-drill-v1")||"{}")}catch(e){}
+
+function start(ids){ queue=shuffle(ids?DECK.filter(d=>ids.has(d.id)):pool().slice()); missed=new Set(); errs=[]; state="ask"; render(); }
+function fmt(x){ return (Math.round(x*10)/10).toString().replace("-","−"); }
+function meta(){
+  $("left").textContent=`${queue.length} left this round`;
+  const avg=errs.length?errs.reduce((a,b)=>a+b,0)/errs.length:null;
+  $("score").textContent=avg===null?"avg error —":`avg error ±${fmt(avg)} over ${errs.length}`;
+}
+let voice=false; try{voice=__ls.getItem("pka-voice")==="1"}catch(e){}
+const W={zero:0,oh:0,one:1,won:1,two:2,to:2,too:2,three:3,four:4,for:4,five:5,six:6,seven:7,eight:8,ate:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fourty:40,fifty:50,sixty:60};
+function parseSpoken(raw){
+  let s=String(raw).toLowerCase().replace(/[−–—]/g,"-").replace(/,/g,".").replace(/[?!]/g," ");
+  s=s.replace(/\b(pka|p k a|is|about|around|roughly|approximately|maybe|like|um|uh|i think|it's|its|i'd say|say)\b/g," ");
+  let neg=false;
+  s=s.replace(/\b(minus|negative|neg)\b/g,()=>{neg=true;return " ";});
+  s=s.trim(); if(s.startsWith("-")){neg=true;s=s.slice(1);}
+  s=s.replace(/\b(point|dot|decimal)\b/g," . ").replace(/(\d)\.(?!\d)/g,"$1").replace(/-/g," ");
+  const toks=s.split(/\s+/).filter(Boolean);
+  let cur=0, frac="", after=false, any=false;
+  for(const t of toks){
+    if(t==="."){after=true;continue;}
+    if(/^\d*\.?\d+$/.test(t)){ any=true; if(after) frac+=t.replace(".",""); else cur+=parseFloat(t); continue; }
+    if(t in W){ any=true; if(after){ if(W[t]<10) frac+=W[t]; } else cur+=W[t]; continue; }
+  }
+  if(!any) return NaN;
+  const v=cur+(frac?parseFloat("0."+frac):0);
+  return neg?-v:v;
+}
+const X=v=>{const c=Math.max(-12,Math.min(52,v));return ((c+12)/64*100).toFixed(2)+"%"};
+
+function render(){
+  meta();
+  const st=$("stage");
+  if(!queue.length){
+    const avg=errs.length?errs.reduce((a,b)=>a+b,0)/errs.length:0, n=missed.size;
+    st.innerHTML=`<div class="end"><h2>Round done</h2><p>Average error ±${fmt(avg)} pKa units.${n?` ${n} molecule${n>1?"s":""} sent back.`:""}</p>
+      ${n?`<button class="primary" id="drill">Drill the ${n} I missed</button>`:""}
+      <button class="${n?"secondary":"primary"}" id="all">Run the set again</button></div>`;
+    if(n)$("drill").onclick=()=>start(new Set(missed));
+    $("all").onclick=()=>start(); return;
+  }
+  const d=queue[0];
+  let html=`<div class="card"><div class="tag">${d.fam}</div>
+    <div class="mol">${d.mol}</div><div class="name">${d.name}</div>
+    <div class="which">Estimate the pKa of <b>${d.which}</b> (highlighted).</div>`;
+  if(state==="ask"){
+    html+=`<form class="guess" id="f"><button type="button" class="sign" id="sg" aria-label="Toggle negative sign">±</button><input id="g" type="text" inputmode="${voice?"text":"decimal"}" enterkeyhint="go" placeholder="${voice?"Tap the keyboard mic, say it":"Your pKa"}" aria-label="Your pKa estimate" autocomplete="off"><button class="primary">Check</button></form>
+      <div class="opts"><button class="vtoggle" id="vt" type="button" aria-pressed="${voice}">${voice?"Voice on":"Voice off"}</button><button class="ghost" id="skip" type="button">No idea, just show me</button></div>
+      ${voice?`<div class="vhint">Tap the mic on your keyboard and say something like “negative nine”, “fifteen point seven” or “forty five”. It checks when you stop talking. <span id="heard"></span></div>`:""}</div>`;
+  } else {
+    const diff=lastGuess===null?null:Math.abs(lastGuess-d.pka);
+    const cls=diff===null?"v-off":diff<=1?"v-good":diff<=3?"v-close":"v-off";
+    const word=diff===null?"Skipped":diff<=1?"Spot on":diff<=3?"Right neighbourhood":"Off";
+    html+=`<div class="result">
+      <div class="verdict"><b class="${cls}">${fmt(d.pka)}</b><span class="${cls}">${word}${diff!==null?` · you said ${fmt(lastGuess)} (off by ${fmt(diff)})`:""}</span></div>
+      <div class="line" aria-hidden="true"><div class="axis"></div>
+        ${[-10,0,10,20,30,40,50].map(t=>`<div class="tick" style="left:${X(t)}">${fmt(t)}</div>`).join("")}
+        <div class="pin act" style="left:${X(d.pka)}"><span>${fmt(d.pka)}</span></div>
+        ${lastGuess!==null?`<div class="pin you" style="left:${X(lastGuess)}"><span>you</span></div>`:""}
+      </div>
+      <ol class="steps">${d.steps.map(s=>`<li>${s}</li>`).join("")}</ol>
+    </div></div>
+    <div class="actions" style="margin-top:12px"><button class="btn-again" id="b-a">Again later</button><button class="btn-got" id="b-g">Got the logic</button></div>`;
+  }
+  if(state==="ask") html=html;
+  st.innerHTML=html;
+  if(state==="ask"){
+    const g=$("g"); try{g.focus({preventScroll:true})}catch(e){}
+    $("vt").onclick=()=>{voice=!voice; try{__ls.setItem("pka-voice",voice?"1":"0")}catch(e){} render();};
+    if(voice){ let tm=null; g.oninput=()=>{ clearTimeout(tm); const v=parseSpoken(g.value); const h=$("heard"); if(h) h.textContent=isNaN(v)?"":`Heard: ${fmt(v)}`; if(!isNaN(v)) tm=setTimeout(()=>{ if(state==="ask") $("f").requestSubmit(); },1500); }; }
+    $("sg").onclick=()=>{const t=g.value.trim(); g.value=/^[-−]/.test(t)?t.replace(/^[-−]/,""):"-"+t; try{g.focus({preventScroll:true})}catch(e){}};
+    $("f").onsubmit=e=>{e.preventDefault(); const v=parseSpoken(g.value); if(isNaN(v)){g.focus();return;}
+      lastGuess=v; const err=Math.abs(v-d.pka); errs.push(err); if(err>3) missed.add(d.id); state="show"; render();};
+    $("skip").onclick=()=>{lastGuess=null; missed.add(d.id); state="show"; render();};
+  } else {
+    $("b-a").onclick=()=>{const c=queue.shift(); missed.add(c.id); queue.splice(Math.min(queue.length,3+Math.floor(Math.random()*3)),0,c); state="ask"; render();};
+    $("b-g").onclick=()=>{const c=queue.shift(); state="ask"; render();};
+  }
+}
+$("chips").innerHTML=FAMS.map(f=>`<button class="chip" aria-pressed="${f===fam}" data-f="${f}">${f}</button>`).join("");
+$("chips").onclick=e=>{const b=e.target.closest(".chip"); if(!b)return; fam=b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===fam)); start();};
+start();
+</script>
+
+</body></html>

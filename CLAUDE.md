@@ -155,3 +155,15 @@ Fixed or dismissed ones go in `dataFixIgnored`; `dataFixUndo` holds the last fix
 - Keep it working offline (the service worker caches everything in public/; build.mjs regenerates it).
 - Phone-first: 390px wide, safe-area insets, tap targets ≥ 40px, inputs 16px (stops iOS zoom).
 - Don't commit secrets or `public/`.
+
+## School app (/school/)
+Separate installable study PWA at <site>/school/ (Kieran's U of C course hubs, rebuilt from claude.ai artifacts so they
+run free and offline: no AI, no API calls). Source `src/school/`, copied as-is by build.mjs.
+- `index.html` = dashboard: exam countdown, "Study now" picker (exam weight ÷ days left, weak topics < 70 %, minutes
+  studied), focus timer, weak-spots log, search, backup/restore. **New term:** edit `TERM` + `COURSES` at the top of
+  its script; older terms fold into "Past terms". Exams are edited in the app (`school.exams`, seeded by `SEED_EXAMS`).
+- Hubs: `biol311/`, `biol371/`, `chem341/` (each hub keeps its own localStorage keys; none start with `seventyhard`/`sh.`).
+- Own service worker: build.mjs step 4 writes `public/school/sw.js` from `tools/school-sw.template.js` (pages/scripts on
+  install, images on view or via "Save everything for offline"). The root worker skips `/school/` and its file list
+  excludes school/, so 70 Hard never downloads the ~50 MB of figures.
+- Backup in the School app exports every localStorage key except 70 Hard's.

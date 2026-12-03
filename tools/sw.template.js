@@ -12,6 +12,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin === location.origin && url.pathname.startsWith('/api/')) return; // always live
+  if (url.origin === location.origin && url.pathname.startsWith('/school/')) return; // the School app has its own worker
   if (e.request.mode === 'navigate') {
     // index.html (dark) and light.html (light) are cached separately; './' is the same page as index.html
     const pageKey = /light\.html$/.test(url.pathname) ? 'light.html' : './';
