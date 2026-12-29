@@ -1,6 +1,6 @@
 // Offline support: every app file is cached on install; the cache name changes
 // whenever any file changes, so re-deploying pushes the update to the phone.
-const CACHE = 'seventy-hard-d19c3d2f52';
+const CACHE = 'seventy-hard-cb1324e656';
 const FILES = [
   "./",
   "app-frame.js",

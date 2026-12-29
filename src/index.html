@@ -1130,6 +1130,10 @@ function defaultState() {
 function loadState() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { saved = null; }
+  return hydrate(saved);
+}
+// Turn saved data (this phone's storage or a backup file) into a full state: upgrade old formats, fill in new fields.
+function hydrate(saved) {
   const base = defaultState();
   if (saved && !saved.ruleDefs && saved.rules) {
     saved.ruleDefs = OLD_HABITS.map(h => ({ ...h, on: !!saved.rules[h.k] }));
@@ -1277,9 +1281,9 @@ class Component extends DCLogic {
     if (!file) return;
     file.text().then(t => {
       const j = JSON.parse(t);
-      if (!j || !j.state || !j.state.rules) throw new Error('Not a Seventy Hard backup');
+      if (!j || !j.state || !(Array.isArray(j.state.ruleDefs) || j.state.rules)) throw new Error('Not a Seventy Hard backup');
       if (!confirm('Replace everything on this phone with the backup from ' + (j.exported || 'file').slice(0, 10) + '?')) return;
-      this.setState(rollover({ ...defaultState(), ...j.state, ...TRANSIENT }));
+      this.setState(hydrate(j.state));
       window.__goto && window.__goto('s02');
     }).catch(e => alert('Import failed: ' + e.message));
   }
